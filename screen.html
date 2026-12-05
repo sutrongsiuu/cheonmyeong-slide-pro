@@ -235,18 +235,18 @@ function computeTextShadowCSS(enabled, intensity, scale){
 //   위치(x, y, %)     : 마지막으로 무대를 슬라이드 자리 크기의 %만큼 옮긴다 (+는 오른쪽·아래)
 // 남은 곳의 가장자리도 정수 화면 픽셀에 맞춘다. PPT 캡처 창은 자르기를 받지 않으므로 늘 그대로다.
 const STAGE_W = 1920, STAGE_H = 1080, STAGE_K = 1.4
-const CROP_MAX_PAIR = 90   // 마주 보는 두 쪽(위+아래, 왼쪽+오른쪽)을 합쳐 자를 수 있는 최대 % (적어도 10%는 남긴다)
+const CROP_MAX_PAIR = 100  // 마주 보는 두 쪽(위+아래, 왼쪽+오른쪽)을 합쳐 자를 수 있는 최대 % (100%면 화면이 다 잘려 안 보인다)
 let _crop = { t: 0, r: 0, b: 0, l: 0, fit: false, z: 100, x: 0, y: 0 }
 let _stageBox = null  // 보이는 곳(#view) 안에서 무대가 놓인 자리 (화면 픽셀): { x, y, w, h, vw, vh, dpr }
 
-/** 받은 자르기 값을 검사한다. 이상한 값은 0(크기는 100), 마주 보는 두 쪽의 합이 90%를 넘으면 비율대로 줄인다 */
+/** 받은 자르기 값을 검사한다. 이상한 값은 0(크기는 100), 마주 보는 두 쪽의 합이 100%를 넘으면 비율대로 줄인다 */
 function _cleanCrop(c){
   const pct = v => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(CROP_MAX_PAIR, n)) : 0 }
   const o = (c && typeof c === 'object') ? c : {}
   const z = Number(o.z)
-  const pos = v => { const n = Number(v); return Number.isFinite(n) ? Math.max(-50, Math.min(50, n)) : 0 }
+  const pos = v => { const n = Number(v); return Number.isFinite(n) ? Math.max(-100, Math.min(100, n)) : 0 }
   const r = { t: pct(o.t), r: pct(o.r), b: pct(o.b), l: pct(o.l), fit: o.fit === true,
-    z: Number.isFinite(z) && o.z != null ? Math.max(50, Math.min(200, z)) : 100, x: pos(o.x), y: pos(o.y) }
+    z: Number.isFinite(z) && o.z != null ? Math.max(0, Math.min(200, z)) : 100, x: pos(o.x), y: pos(o.y) }
   ;[['t', 'b'], ['l', 'r']].forEach(([a, b]) => {
     const sum = r[a] + r[b]
     if (sum > CROP_MAX_PAIR) { r[a] *= CROP_MAX_PAIR / sum; r[b] *= CROP_MAX_PAIR / sum }
@@ -270,8 +270,8 @@ function fitStage(){
   // 보이는 곳: 슬라이드 자리에서 자른 만큼 뺀 사각형
   const c = _crop
   const vx = ox + Math.round(w * c.l / 100), vy = oy + Math.round(h * c.t / 100)
-  const vw = Math.max(1, ox + w - Math.round(w * c.r / 100) - vx)
-  const vh = Math.max(1, oy + h - Math.round(h * c.b / 100) - vy)
+  const vw = Math.max(0, ox + w - Math.round(w * c.r / 100) - vx)
+  const vh = Math.max(0, oy + h - Math.round(h * c.b / 100) - vy)
   view.style.left = (vx / dpr) + 'px'
   view.style.top = (vy / dpr) + 'px'
   view.style.width = (vw / dpr) + 'px'
@@ -290,7 +290,7 @@ function fitStage(){
     const z = c.z / 100, cx = vw / 2, cy = vh / 2
     const x0 = Math.round(cx - (cx - sx) * z), y0 = Math.round(cy - (cy - sy) * z)
     const x1 = Math.round(cx - (cx - sx - sw) * z), y1 = Math.round(cy - (cy - sy - sh) * z)
-    sx = x0; sy = y0; sw = Math.max(1, x1 - x0); sh = Math.max(1, y1 - y0)
+    sx = x0; sy = y0; sw = Math.max(0, x1 - x0); sh = Math.max(0, y1 - y0)
   }
   // 위치: 슬라이드 자리 크기의 %만큼 옮긴다
   sx += Math.round(w * c.x / 100); sy += Math.round(h * c.y / 100)

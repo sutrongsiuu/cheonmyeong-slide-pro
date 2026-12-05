@@ -19,6 +19,42 @@
 
 // ── 외부 라이브러리 ──
 const { app, BrowserWindow, ipcMain, Menu, screen, dialog, shell } = require("electron");
+
+// ──────────── 입력칸 포커스 복구 ────────────
+// Windows의 Electron에서는 알림·확인 창(alert/confirm, 메시지 상자, 파일 열기·저장 창)이
+// 닫힌 뒤 창이 키보드 포커스를 잃어, 입력칸을 눌러도 글자가 써지지 않는 일이 생긴다.
+// 창을 한 번 blur → focus 해 주면 다시 입력된다.
+function restoreWindowFocus(win) {
+  if (!win || win.isDestroyed()) return;
+  setTimeout(() => {
+    if (!win || win.isDestroyed() || !win.isVisible()) return;
+    try {
+      win.blur();
+      win.focus();
+      win.webContents.focus();
+    } catch (_) {}
+  }, 0);
+}
+ipcMain.on("app:refocus", (event) => {
+  restoreWindowFocus(BrowserWindow.fromWebContents(event.sender));
+});
+// 모든 대화상자가 닫힌 뒤 자동으로 포커스를 되돌린다.
+for (const name of ["showMessageBox", "showOpenDialog", "showSaveDialog"]) {
+  const orig = dialog[name].bind(dialog);
+  dialog[name] = async (...args) => {
+    const win = args[0] instanceof BrowserWindow ? args[0] : BrowserWindow.getFocusedWindow();
+    try { return await orig(...args); }
+    finally { restoreWindowFocus(win); }
+  };
+}
+for (const name of ["showMessageBoxSync", "showOpenDialogSync", "showSaveDialogSync", "showErrorBox"]) {
+  const orig = dialog[name].bind(dialog);
+  dialog[name] = (...args) => {
+    const win = args[0] instanceof BrowserWindow ? args[0] : BrowserWindow.getFocusedWindow();
+    try { return orig(...args); }
+    finally { restoreWindowFocus(win); }
+  };
+}
 const fs   = require("fs");    // 파일 읽기/쓰기
 const path = require("path");  // 경로 조합
 const { fileURLToPath } = require("url");
@@ -1759,16 +1795,16 @@ ipcMain.on("bg-brightness", (event, msg) => {
  * id: 송출 화면의 모니터 id
  * { t, r, b, l: 위·오른쪽·아래·왼쪽에서 자를 만큼(슬라이드 크기의 %, 0~90), fit: 남은 곳에 슬라이드 전체를 줄여 넣기,
  *   z: 크기(확대·축소 %, 50~200, 없으면 100), x·y: 위치(슬라이드 크기의 %, −50~50, +는 오른쪽·아래) }
- * 마주 보는 두 쪽의 합(90% 이하)은 송출 화면이 다시 검사한다.
+ * 마주 보는 두 쪽의 합(100% 이하)은 송출 화면이 다시 검사한다.
  */
 ipcMain.on("output-crop", (event, id, msg) => {
   if (id == null) return;
   const m = (msg && typeof msg === "object") ? msg : {};
-  const pct = (v) => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(90, n)) : 0; };
+  const pct = (v) => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0; };
   const z = Number(m.z);
-  const pos = (v) => { const n = Number(v); return Number.isFinite(n) ? Math.max(-50, Math.min(50, n)) : 0; };
+  const pos = (v) => { const n = Number(v); return Number.isFinite(n) ? Math.max(-100, Math.min(100, n)) : 0; };
   sendToOutputs("output-crop", { t: pct(m.t), r: pct(m.r), b: pct(m.b), l: pct(m.l), fit: m.fit === true,
-    z: Number.isFinite(z) && m.z != null ? Math.max(50, Math.min(200, z)) : 100, x: pos(m.x), y: pos(m.y) }, id);
+    z: Number.isFinite(z) && m.z != null ? Math.max(0, Math.min(200, z)) : 100, x: pos(m.x), y: pos(m.y) }, id);
 });
 
 /**

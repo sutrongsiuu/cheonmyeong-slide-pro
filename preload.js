@@ -92,6 +92,9 @@ contextBridge.exposeInMainWorld("settingsAPI", {
 // 열고 닫거나 데이터를 주고받는다.
 // ──────────────────────────────────────────────────────────
 contextBridge.exposeInMainWorld("electronAPI", {
+  // 알림·확인 창이 닫힌 뒤 입력칸에 글자가 안 써지는 문제(Windows Electron)를 막기 위해
+  // 창의 키보드 포커스를 다시 잡아 달라고 요청한다.
+  refocusWindow: () => ipcRenderer.send("app:refocus"),
   // 송출 화면 열기: 조작창이 없는 외부 모니터마다 하나씩 (외부 모니터가 없으면 현재 모니터)
   //   opts: { ids: 송출할 모니터 id 목록 (송출을 꺼 둔 모니터 빼기), start: [송출 시작] 버튼 }
   //   start 없이 부르면 송출 중일 때만 송출 창을 ids에 맞춘다 (모니터 연결, 화면별 송출 켜고 끄기)

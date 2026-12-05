@@ -1327,13 +1327,13 @@ pointer-events:all;
       </div>
       <!-- 화면 자르기: 위·아래·왼쪽·오른쪽에서 자를 만큼 (슬라이드 크기의 %) -->
       <div class="pcEdges lbCropOnly" id="pcEdges">
-        <div class="pcRow"><span class="pcLbl">위</span><input type="range" id="pcR_t" data-e="t" min="0" max="90" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_t" data-e="t" min="0" max="90" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
-        <div class="pcRow"><span class="pcLbl">아래</span><input type="range" id="pcR_b" data-e="b" min="0" max="90" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_b" data-e="b" min="0" max="90" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
-        <div class="pcRow"><span class="pcLbl">왼쪽</span><input type="range" id="pcR_l" data-e="l" min="0" max="90" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_l" data-e="l" min="0" max="90" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
-        <div class="pcRow"><span class="pcLbl">오른쪽</span><input type="range" id="pcR_r" data-e="r" min="0" max="90" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_r" data-e="r" min="0" max="90" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
-        <div class="pcRow pcZoomRow" title="송출 화면의 슬라이드를 확대·축소 (100%: 원래 크기, 더블클릭: 100%)"><span class="pcLbl">크기</span><input type="range" id="pcR_z" data-e="z" min="50" max="200" step="1" value="100" list="pcZoomTicks"><input type="number" class="pcNum" id="pcN_z" data-e="z" min="50" max="200" step="1" value="100"><span class="pcUnit">%</span><button class="pcRowReset" type="button" onclick="resetOutputCropPart('z');this.blur()" title="크기를 원래대로 (100%)">↺</button></div>
-        <div class="pcRow" title="송출 화면의 슬라이드를 왼쪽(−)·오른쪽(+)으로 옮기기 (0: 가운데, 더블클릭: 0) · 미리보기를 끌어서 옮겨도 됩니다"><span class="pcLbl">좌우</span><input type="range" id="pcR_x" data-e="x" min="-50" max="50" step="0.1" value="0" list="pcPosTicks"><input type="number" class="pcNum" id="pcN_x" data-e="x" min="-50" max="50" step="0.1" value="0"><span class="pcUnit">%</span><button class="pcRowReset" type="button" onclick="resetOutputCropPart('x');this.blur()" title="좌우 위치를 원래대로 (가운데)">↺</button></div>
-        <div class="pcRow" title="송출 화면의 슬라이드를 위(−)·아래(+)로 옮기기 (0: 가운데, 더블클릭: 0) · 미리보기를 끌어서 옮겨도 됩니다"><span class="pcLbl">상하</span><input type="range" id="pcR_y" data-e="y" min="-50" max="50" step="0.1" value="0" list="pcPosTicks"><input type="number" class="pcNum" id="pcN_y" data-e="y" min="-50" max="50" step="0.1" value="0"><span class="pcUnit">%</span><button class="pcRowReset" type="button" onclick="resetOutputCropPart('y');this.blur()" title="상하 위치를 원래대로 (가운데)">↺</button></div>
+        <div class="pcRow"><span class="pcLbl">위</span><input type="range" id="pcR_t" data-e="t" min="0" max="100" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_t" data-e="t" min="0" max="100" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
+        <div class="pcRow"><span class="pcLbl">아래</span><input type="range" id="pcR_b" data-e="b" min="0" max="100" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_b" data-e="b" min="0" max="100" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
+        <div class="pcRow"><span class="pcLbl">왼쪽</span><input type="range" id="pcR_l" data-e="l" min="0" max="100" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_l" data-e="l" min="0" max="100" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
+        <div class="pcRow"><span class="pcLbl">오른쪽</span><input type="range" id="pcR_r" data-e="r" min="0" max="100" step="0.1" value="0"><input type="number" class="pcNum" id="pcN_r" data-e="r" min="0" max="100" step="0.1" value="0"><span class="pcUnit">%</span><span class="pcRowReset pcRowGap" aria-hidden="true"></span></div>
+        <div class="pcRow pcZoomRow" title="송출 화면의 슬라이드를 확대·축소 (100%: 원래 크기, 더블클릭: 100%)"><span class="pcLbl">크기</span><input type="range" id="pcR_z" data-e="z" min="0" max="200" step="1" value="100" list="pcZoomTicks"><input type="number" class="pcNum" id="pcN_z" data-e="z" min="0" max="200" step="1" value="100"><span class="pcUnit">%</span><button class="pcRowReset" type="button" onclick="resetOutputCropPart('z');this.blur()" title="크기를 원래대로 (100%)">↺</button></div>
+        <div class="pcRow" title="송출 화면의 슬라이드를 왼쪽(−)·오른쪽(+)으로 옮기기 (0: 가운데, 더블클릭: 0) · 미리보기를 끌어서 옮겨도 됩니다"><span class="pcLbl">좌우</span><input type="range" id="pcR_x" data-e="x" min="-100" max="100" step="0.1" value="0" list="pcPosTicks"><input type="number" class="pcNum" id="pcN_x" data-e="x" min="-100" max="100" step="0.1" value="0"><span class="pcUnit">%</span><button class="pcRowReset" type="button" onclick="resetOutputCropPart('x');this.blur()" title="좌우 위치를 원래대로 (가운데)">↺</button></div>
+        <div class="pcRow" title="송출 화면의 슬라이드를 위(−)·아래(+)로 옮기기 (0: 가운데, 더블클릭: 0) · 미리보기를 끌어서 옮겨도 됩니다"><span class="pcLbl">상하</span><input type="range" id="pcR_y" data-e="y" min="-100" max="100" step="0.1" value="0" list="pcPosTicks"><input type="number" class="pcNum" id="pcN_y" data-e="y" min="-100" max="100" step="0.1" value="0"><span class="pcUnit">%</span><button class="pcRowReset" type="button" onclick="resetOutputCropPart('y');this.blur()" title="상하 위치를 원래대로 (가운데)">↺</button></div>
         <datalist id="pcZoomTicks"><option value="100"></option></datalist>
         <datalist id="pcPosTicks"><option value="0"></option></datalist>
       </div>
@@ -2029,6 +2029,60 @@ pointer-events:all;
 <script src="videoLoop.js"></script>
 <script src="groupBgLayer.js"></script>
 <script>
+// ──────────── 입력칸 포커스 복구 ────────────
+// Windows의 Electron에서는 alert/confirm 창이 닫힌 뒤 창이 키보드 포커스를 잃어
+// 입력칸을 눌러도 글자가 안 써지는 일이 있다. 두 가지로 막는다.
+//  1) alert/confirm/prompt가 닫히면 바로 창 포커스를 되살린다.
+//  2) 그래도 입력칸을 눌렀는데 포커스가 안 들어가 있으면 그 자리에서 되살린다.
+(function(){
+  const refocus=()=>{ try{ window.electronAPI?.refocusWindow?.(); }catch(_){} };
+  for(const name of ['alert','confirm','prompt']){
+    const orig=window[name];
+    if(typeof orig!=='function') continue;
+    window[name]=function(...args){
+      const active=document.activeElement;
+      try{ return orig.apply(window,args); }
+      finally{
+        refocus();
+        // 대화상자 전에 쓰고 있던 입력칸으로 커서를 돌려준다
+        if(active&&active!==document.body&&typeof active.focus==='function'&&document.contains(active)){
+          setTimeout(()=>{ try{ if(document.activeElement===document.body||!document.activeElement) active.focus({preventScroll:true}); }catch(_){} },50);
+        }
+      }
+    };
+  }
+
+  const editableOf=t=>{
+    if(!t||!t.closest) return null;
+    const el=t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])');
+    if(!el) return null;
+    if(el.disabled||el.readOnly) return null;
+    if(el.tagName==='INPUT'&&/^(button|submit|reset|checkbox|radio|range|color|file|image|hidden)$/i.test(el.type)) return null;
+    return el;
+  };
+  let pending=null;
+  document.addEventListener('pointerdown',e=>{
+    const el=editableOf(e.target);
+    pending=el;
+    // 창이 키보드 포커스를 잃은 상태면 먼저 되살린다
+    if(el&&!document.hasFocus()) refocus();
+  },true);
+  document.addEventListener('pointerup',()=>{
+    const el=pending; pending=null;
+    if(!el) return;
+    setTimeout(()=>{
+      if(!document.contains(el)) return;
+      if(!document.hasFocus()) refocus();
+      // 다른 곳으로 일부러 포커스를 옮긴 경우는 건드리지 않고, 아무 데도 포커스가 없을 때만 넣어 준다
+      const a=document.activeElement;
+      if(!a||a===document.body||a===document.documentElement){
+        try{ el.focus({preventScroll:true}); }catch(_){}
+      }
+    },0);
+  },true);
+})();
+</script>
+<script>
 /**
  * index.html — 메인 조작창 (렌더러 프로세스)
  *
@@ -2257,6 +2311,10 @@ async function applyAppVersionLabel(){
 // 새 버전을 배포할 때 맨 위에 항목을 추가한다. 업데이트 후 처음 열면 그동안 바뀐 버전들의 내용을 보여 준다.
 // title: 한 줄 요약, desc: (선택) 짧은 설명
 const RELEASE_NOTES = [
+  { v:'1.6.5', items:[
+    { title:'입력칸을 눌러도 글자가 안 써지던 문제 해결', desc:'알림·확인 창이나 파일 열기·저장 창이 닫힌 뒤 입력칸에 글자가 입력되지 않던 문제를 고쳤습니다.' },
+    { title:'화면 자르기·크기·위치를 더 넓게 조절', desc:'프로젝터 설정의 [화면 자르기]에서 자르기는 100%까지, 크기는 0~200%, 위치는 −100~100%까지 조절할 수 있습니다.' }
+  ]},
   { v:'1.6.4', items:[
     { title:'텍스트를 클릭하면 바로 그 텍스트를 편집', desc:'글자 크기·글꼴·색·그림자·외곽선이 가끔 이전에 선택한 텍스트에 적용되던 문제를 고쳤습니다.' },
     { title:'배경 영상의 원하는 부분만 반복 재생', desc:'배경을 고를 때 ‘재생 구간’ 막대의 양쪽 손잡이를 끌어 시작·끝을 정하세요. 내 배경에 있는 영상은 구간을 기억합니다.' },
@@ -8036,20 +8094,20 @@ function _lbMenuClose(){
 //     (프로젝터 빛이 스크린 밖이나 가려진 곳으로 나가지 않게). 줄여 넣기(fit)는 없앴다: 늘 false
 //   - 송출 화면(screen.html)에만 적용한다. 슬라이드·프로젝트 데이터, 편집 미리보기, PPT 내보내기는 그대로.
 //   - 이 컴퓨터에 연결한 프로젝터에 맞춘 값이므로 프로젝트가 아니라 이 컴퓨터(localStorage)에 저장한다.
-//   - 마주 보는 두 쪽(위+아래, 왼쪽+오른쪽)은 합쳐서 90%까지 자를 수 있다 (적어도 10%는 남긴다).
-//   - 크기(z): 남은 곳 가운데를 기준으로 슬라이드를 50~200% 확대·축소한다 (100%: 그대로).
+//   - 마주 보는 두 쪽(위+아래, 왼쪽+오른쪽)은 합쳐서 100%까지 자를 수 있다 (100%면 그 방향은 다 잘려 안 보인다).
+//   - 크기(z): 남은 곳 가운데를 기준으로 슬라이드를 0~200% 확대·축소한다 (100%: 그대로).
 //     확대하면 넘친 가장자리는 잘리고, 축소하면 둘레가 검게 나간다.
-//   - 위치(x, y): 슬라이드를 슬라이드 크기의 %만큼 옮긴다 (−50~50, +는 오른쪽·아래). 크기를 바꾼 뒤에 옮긴다.
+//   - 위치(x, y): 슬라이드를 슬라이드 크기의 %만큼 옮긴다 (−100~100, +는 오른쪽·아래). 크기를 바꾼 뒤에 옮긴다.
 //   - 장소·프로젝터마다 값을 이름 붙여 저장해 두고(저장된 자르기) 칩을 눌러 바로 바꿀 수 있다.
 //   - 송출 화면이 여럿이면(외부 모니터마다 하나씩 함께 송출) 자르기는 화면마다 따로다.
 //     탭 위쪽의 송출 화면 칸에서 고칠 화면을 고르고, 체크를 끄면 그 화면에는 송출하지 않는다.
 //     값은 모니터마다 기억한다 (다음에 같은 모니터를 꽂으면 그 값으로 자른다).
 const OUTPUT_CROP_STORAGE_KEY='worshipslide-pro-output-crop-v1';
-const PC_MAX_PAIR=90;
+const PC_MAX_PAIR=100;
 const PC_EDGES=['t','b','l','r'];
 const PC_OPP={t:'b',b:'t',l:'r',r:'l'};
-const PC_Z_MIN=50, PC_Z_MAX=200;   // 크기(확대·축소) %
-const PC_POS_MAX=50;               // 위치를 옮길 수 있는 만큼 (슬라이드 크기의 %, 양쪽으로)
+const PC_Z_MIN=0, PC_Z_MAX=200;   // 크기(확대·축소) %
+const PC_POS_MAX=100;              // 위치를 옮길 수 있는 만큼 (슬라이드 크기의 %, 양쪽으로)
 const PC_POS=['x','y'];
 const PC_NAME_MAX=30;
 const PC_OUTS_MAX=30;   // 기억해 두는 모니터 수 (넘으면 지금 연결되지 않은 오래된 것부터 지운다)
@@ -8080,13 +8138,13 @@ let _outAutoKey='';   // 송출 중 새 모니터에 송출 창을 열려고 한
 function _pcNewOut(d){ return {id:d.id,label:d.label,out:true,on:true,t:0,b:0,l:0,r:0,fit:false,z:100,x:0,y:0,name:''}; }
 
 function _pcClamp(v){ const n=Number(v); return Number.isFinite(n)?Math.round(Math.max(0,Math.min(PC_MAX_PAIR,n))*10)/10:0; }
-/** 크기(%): 50~200, 정수. 이상한 값(크기가 없던 때 저장한 값 등)은 100 */
+/** 크기(%): 0~200, 정수. 이상한 값(크기가 없던 때 저장한 값 등)은 100 */
 function _pcClampZ(v){ const n=Number(v); return v!=null&&v!==''&&Number.isFinite(n)?Math.round(Math.max(PC_Z_MIN,Math.min(PC_Z_MAX,n))):100; }
-/** 위치(%): −50~50, 0.1 단위. 이상한 값은 0 */
+/** 위치(%): −100~100, 0.1 단위. 이상한 값은 0 */
 function _pcClampP(v){ const n=Number(v); return Number.isFinite(n)?Math.round(Math.max(-PC_POS_MAX,Math.min(PC_POS_MAX,n))*10)/10:0; }
 /** 숫자 칸 표시: 5 → '5', 12.5 → '12.5' */
 function _pcFmt(v){ return String(Math.round((Number(v)||0)*10)/10); }
-/** 마주 보는 두 쪽이 합쳐서 90%를 넘으면 비율대로 줄인다 (저장된 값을 읽을 때) */
+/** 마주 보는 두 쪽이 합쳐서 100%를 넘으면 비율대로 줄인다 (저장된 값을 읽을 때) */
 function _pcNormPairs(s){
   [['t','b'],['l','r']].forEach(([a,b])=>{
     const sum=s[a]+s[b];
@@ -8327,7 +8385,7 @@ function setOutputSend(id,on){
 }
 
 /**
- * 한쪽에서 자를 만큼을 바꾼다. 마주 보는 쪽과 합쳐 90%를 넘으면 이쪽을 줄인다.
+ * 한쪽에서 자를 만큼을 바꾼다. 마주 보는 쪽과 합쳐 100%를 넘으면 이쪽을 줄인다.
  * 자르기를 꺼 둔 채 값을 바꾸면 다시 켠다 (바꾼 모양이 송출 화면에 바로 보이도록).
  */
 function _pcSetEdge(e,v){
