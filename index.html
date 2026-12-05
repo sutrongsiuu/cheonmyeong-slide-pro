@@ -518,6 +518,10 @@ pointer-events:all;
 .mback.show{opacity:1;pointer-events:all;}
 .mbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 28px;width:520px;max-width:92vw;max-height:85vh;overflow-y:auto;}
 .mbox::-webkit-scrollbar{width:3px;}
+.wnVer{font-size:13px;font-weight:700;color:var(--accent);margin:4px 0 8px;}
+.wnList{margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.7;color:var(--text);}
+.wnList li{margin-bottom:6px;}
+.wnList li span{display:block;font-size:12.5px;color:var(--text-dim);}
 .mbox::-webkit-scrollbar-thumb{background:var(--border);}
 .mbox h3{font-family:'Noto Serif KR',serif;font-size:17px;margin-bottom:18px;}
 .mbox.glmBox{width:1100px;max-width:94vw;display:flex;flex-direction:column;}
@@ -577,6 +581,15 @@ pointer-events:all;
 .gmBgItem .del{margin-left:auto;flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;color:var(--text-muted);font-size:15px;line-height:1;}
 .gmBgItem .chk+.del{margin-left:6px;}
 .gmBgItem .del:hover{background:rgba(248,113,113,.18);color:var(--red);}
+.gmBgItem .ren{margin-left:auto;flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;color:var(--text-muted);font-size:13px;line-height:1;}
+.gmBgItem .ren:hover{background:rgba(124,107,255,.18);color:var(--accent-txt);}
+.gmBgItem .chk+.ren{margin-left:6px;}
+.gmBgItem .ren+.del{margin-left:2px;}
+.gmBgItem.renaming .ren,.gmBgItem.renaming .del,.gmBgItem.renaming .chk{display:none;}
+.gmBgRename{flex:1;min-width:0;height:26px;padding:0 6px;border:1px solid var(--accent);border-radius:4px;background:var(--bg,#111);color:var(--text);font-size:14px;font-family:inherit;outline:none;user-select:text;}
+.gmBgItem .del.armed{width:auto;padding:0 7px;font-size:12px;background:rgba(248,113,113,.18);color:var(--red);}
+.gmBgItem.danger{color:var(--red);}
+.gmBgItem.danger.armed{background:rgba(248,113,113,.18);font-weight:700;}
 .gmBgPreview{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;border:2px dashed rgba(124,107,255,.55);background:#000 center/cover no-repeat;overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .gmBgPreview.none{background:repeating-linear-gradient(45deg,#16161f 0 12px,#1e1e2c 12px 24px);}
 .gmBgPreview>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
@@ -592,6 +605,26 @@ pointer-events:all;
 .gmBgChk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-dim);cursor:pointer;}
 .gmBgChk input{width:auto!important;padding:0!important;margin:0;}
 .gmBgVideoOpts{flex-wrap:wrap;align-items:center;gap:8px 16px;}
+/* 영상 재생 구간 자르기 (배경 선택기) */
+.vTrim{flex-basis:100%;display:flex;flex-direction:column;gap:7px;padding:9px 10px 10px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.025);}
+.vTrimTop{display:flex;align-items:center;gap:8px;font-size:13px;}
+.vTrimTitle{color:var(--text);font-weight:700;}
+.vTrimInfo{color:var(--text-dim);font-family:'DM Mono',monospace;font-size:12px;}
+.vTrimTop .vTrimBtn{margin-left:auto;}
+.vTrimBar{position:relative;height:30px;border-radius:5px;background:var(--surface2);cursor:pointer;touch-action:none;user-select:none;}
+.vTrimBar.wait{cursor:default;opacity:.5;}
+.vTrimSel{position:absolute;top:0;bottom:0;background:rgba(124,107,255,.32);border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);box-sizing:border-box;pointer-events:none;}
+.vTrimPos{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.8);pointer-events:none;}
+.vTrimH{position:absolute;top:-3px;bottom:-3px;width:12px;margin-left:-6px;border-radius:4px;background:var(--accent);cursor:ew-resize;box-shadow:0 1px 4px rgba(0,0,0,.5);}
+.vTrimH::after{content:'';position:absolute;left:50%;top:9px;bottom:9px;width:2px;margin-left:-1px;background:rgba(255,255,255,.75);border-radius:1px;}
+.vTrimH:hover,.vTrimH.drag{background:var(--accent-txt);}
+.vTrimRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--text-dim);}
+.vTrimRow label{display:flex;align-items:center;gap:5px;}
+.vTrimNum{width:70px!important;padding:3px 6px!important;font-size:13px!important;font-family:'DM Mono',monospace!important;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:5px;color:var(--text);}
+.vTrimBtn{padding:3px 8px;font-size:12px;border-radius:5px;border:1px solid var(--border);background:var(--surface2);color:var(--text-dim);cursor:pointer;white-space:nowrap;font-family:inherit;}
+.vTrimBtn:hover{border-color:var(--accent);color:var(--accent-txt);}
+.vTrimSep{color:var(--text-muted);margin:0 2px;}
+.vTrimHint{font-size:12px;color:var(--text-muted);line-height:1.5;}
 .gmBgInfo{font-size:13px;color:var(--text-dim);line-height:1.6;}
 #slideVidBar{display:none;align-items:center;gap:8px;padding:5px 2px 2px;margin-top:4px;}
 #slideVidPlayBtn{width:22px;height:22px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);cursor:pointer;font-size:12px;padding:0;flex-shrink:0;transition:background .1s;}
@@ -800,6 +833,9 @@ pointer-events:all;
 /* 칸 이름은 썸네일 아래쪽에 겹쳐 패널 높이를 줄인다 */
 .lbName{position:absolute;left:0;right:0;bottom:0;padding:10px 5px 2px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
 .lbSlot.missing .lbEmptyThumb{color:var(--red);}
+/* 칸 이름 바꾸기: 썸네일 아래쪽에 입력칸 (좁은 패널에서도 보이도록 .lbName과 따로) */
+.lbRename{position:absolute;left:2px;right:2px;bottom:2px;box-sizing:border-box;width:calc(100% - 4px);min-width:0;height:22px;padding:0 5px;border:1px solid var(--accent);border-radius:4px;background:rgba(0,0,0,.85);color:#fff;font-size:12px;font-family:inherit;outline:none;user-select:text;}
+.lbSlot.renaming .lbEdit,.lbSlot.renaming .lbTag{display:none!important;}
 /* 칸이 작으면(좁은 오른쪽 패널) 이름은 숨기고(마우스를 올리면 보임) 번호·버튼을 줄인다 */
 @container (max-width:64px){
   .lbName,.lbTag{display:none!important;}
@@ -1536,6 +1572,17 @@ pointer-events:all;
     </div>
   </div>
 
+  <!-- 업데이트 후 처음 열 때: 바뀐 내용 안내 -->
+  <div class="mback" id="WHATSNEW">
+    <div class="mbox" style="width:500px;">
+      <h3 id="whatsNewTitle">업데이트 내용</h3>
+      <div id="whatsNewBody"></div>
+      <div class="macts">
+        <button class="tb pri" onclick="closeM('WHATSNEW')">확인</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 프로젝트 저장 그룹 선택 모달 -->
   <div class="mback" id="PROJSAVEGM">
     <div class="mbox" style="width:480px;">
@@ -1973,7 +2020,7 @@ pointer-events:all;
         <button class="tb" onclick="closeM('SETM')">취소</button>
         <button class="tb pri" onclick="saveSettingsModal()">저장</button>
       </div>
-      <p id="setVersionRow" style="margin:10px 0 0;text-align:center;font-size:12px;color:var(--text-muted);">버전 <span id="setAppVersion">–</span></p>
+      <p id="setVersionRow" style="margin:10px 0 0;text-align:center;font-size:12px;color:var(--text-muted);">버전 <span id="setAppVersion">–</span> · <a href="#" style="color:var(--text-dim);" onclick="event.preventDefault();showWhatsNew();">업데이트 내용</a></p>
       <p style="margin:3px 0 0;text-align:center;font-size:13px;color:#888;">Developed by Suhun &amp; Yang</p>
     </div>
   </div>
@@ -2205,6 +2252,73 @@ async function applyAppVersionLabel(){
     if(row) row.style.display = 'none';
   }
 }
+
+// ── 업데이트 내용 안내 ──
+// 새 버전을 배포할 때 맨 위에 항목을 추가한다. 업데이트 후 처음 열면 그동안 바뀐 버전들의 내용을 보여 준다.
+// title: 한 줄 요약, desc: (선택) 짧은 설명
+const RELEASE_NOTES = [
+  { v:'1.6.4', items:[
+    { title:'텍스트를 클릭하면 바로 그 텍스트를 편집', desc:'글자 크기·글꼴·색·그림자·외곽선이 가끔 이전에 선택한 텍스트에 적용되던 문제를 고쳤습니다.' },
+    { title:'배경 영상의 원하는 부분만 반복 재생', desc:'배경을 고를 때 ‘재생 구간’ 막대의 양쪽 손잡이를 끌어 시작·끝을 정하세요. 내 배경에 있는 영상은 구간을 기억합니다.' },
+    { title:'내 배경 이름 바꾸기·삭제', desc:'배경 컨트롤 칸의 ✎ 또는 우클릭 메뉴에서 할 수 있습니다.' },
+    { title:'송출 화면에서 Esc를 누르면 송출 정지' }
+  ]}
+];
+const LAST_SEEN_VERSION_KEY = 'lastSeenAppVersion';
+// 앱이 시작하면서 기본 프로젝트를 저장하기 전에, 원래 작업이 있었는지 미리 봐 둔다 (PROJECT_STORAGE_KEY와 같은 값)
+const _hadProjectAtBoot = (()=>{ try{ return !!localStorage.getItem('worshipslide-pro-project-v1'); }catch(e){ return false; } })();
+
+function _cmpVer(a,b){
+  const pa=String(a).split('.').map(Number), pb=String(b).split('.').map(Number);
+  for(let i=0;i<Math.max(pa.length,pb.length);i++){
+    const d=(pa[i]||0)-(pb[i]||0);
+    if(d) return d>0?1:-1;
+  }
+  return 0;
+}
+
+/** notes: 보여 줄 버전 목록 (없으면 현재 버전까지의 최근 항목) */
+function showWhatsNew(notes){
+  const body=document.getElementById('whatsNewBody');
+  if(!body) return;
+  const list=(notes&&notes.length)?notes:RELEASE_NOTES.slice(0,1);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  body.innerHTML=list.map(n=>
+    '<div class="wnVer">v'+esc(n.v)+'</div><ul class="wnList">'+
+    n.items.map(it=>'<li>'+esc(it.title)+(it.desc?'<span>'+esc(it.desc)+'</span>':'')+'</li>').join('')+
+    '</ul>').join('');
+  const title=document.getElementById('whatsNewTitle');
+  if(title) title.textContent='업데이트 내용';
+  openM('WHATSNEW');
+}
+
+/** 업데이트한 뒤 처음 열었을 때만 바뀐 내용을 띄운다 (새로 설치했을 때는 띄우지 않음) */
+async function showWhatsNewIfUpdated(){
+  try{
+    let ver='';
+    if(window.settingsAPI&&window.settingsAPI.getAppVersion) ver=await window.settingsAPI.getAppVersion();
+    else if(window.electronAPI&&window.electronAPI.getAppVersion) ver=await window.electronAPI.getAppVersion();
+    ver=String(ver||'').trim().replace(/^v/i,'');
+    if(!ver) return;
+    let last=null;
+    try{ last=localStorage.getItem(LAST_SEEN_VERSION_KEY); }catch(e){}
+    if(last===ver) return;
+    try{ localStorage.setItem(LAST_SEEN_VERSION_KEY,ver); }catch(e){}
+    let notes;
+    if(last){
+      if(_cmpVer(ver,last)<=0) return;
+      notes=RELEASE_NOTES.filter(n=>_cmpVer(n.v,last)>0&&_cmpVer(n.v,ver)<=0);
+    }else{
+      // 이 안내가 생기기 전 버전에서 올라온 경우: 기존 작업이 있으면 업데이트로 본다
+      if(!_hadProjectAtBoot) return;
+      notes=RELEASE_NOTES.filter(n=>n.v===ver);
+    }
+    if(notes.length) showWhatsNew(notes);
+  }catch(e){
+    console.warn('업데이트 내용 안내 실패:',e);
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(showWhatsNewIfUpdated,1200));
 
 // 설정 모달을 열 때 받아 둔 제공자별 정보(키 저장 여부, 모델 이름, 기본 모델).
 // 제공자 드롭다운을 바꿀 때마다 IPC를 다시 부르지 않고 이 값으로 화면을 갱신한다.
@@ -2788,6 +2902,7 @@ window.makeSlidesWithAI = async function makeSlidesWithAI(){
         mediaAudioEnabled:typeof pmAudioEnabled!=='undefined' ? pmAudioEnabled===true : false,
         mediaLoop:typeof pmLoopEnabled!=='undefined' ? pmLoopEnabled!==false : true,
         mediaLoopMode:pmLoopMode, mediaLoopFade:pmLoopFade,
+        mediaTrimStart:pmTrimStart, mediaTrimEnd:pmTrimEnd,
         mediaAutoPlay:typeof pmAutoPlay!=='undefined' ? pmAutoPlay!==false : true,
         bgColor:pmBgColor||null, chromaKey:pmIsChromaKey===true, bgInfo:pmBgInfo,
         layoutType:(aiBase&&aiBase.layoutType)||document.getElementById('SMlayout')?.value||'centerLyrics',
@@ -3092,6 +3207,8 @@ let pmLoopEnabled=true;   // 영상 반복 재생 여부
 let pmAutoPlay=true;      // 영상 자동 재생 여부 (false=클릭 시 재생)
 let pmLoopMode='normal';  // 영상 반복 방식 ('normal' | 'pingpong' 역재생 왕복 | 'crossfade' 페이드 반복)
 let pmLoopFade=1;         // 페이드 반복 시 겹치는 시간(초)
+let pmTrimStart=0;        // 영상 재생 구간 시작(초)
+let pmTrimEnd=0;          // 영상 재생 구간 끝(초, 0 = 영상 끝까지)
 // 배경 미디어 위치·크기 (레이아웃 저장/적용에 사용 — 슬라이드의 mediaOffX/OffY/Scale/Fit와 1:1 대응)
 let pmOffX=50;            // 배경 가로 위치 (%)
 let pmOffY=50;            // 배경 세로 위치 (%)
@@ -3827,7 +3944,7 @@ function _frameHeight(frame){
 /** 편집 미리보기 배경 캐시 키: 같으면 같은 모습의 배경이라 다시 그리지 않는다 (그룹 영상은 GBG 레이어가 맡으므로 주소를 비운다) */
 function _pvMediaKey(sl){
   const src=groupVideoSpecOf(sl)?'':(sl.mediaURL||'');
-  return `${src}|${sl.mediaOffX??50}|${sl.mediaOffY??50}|${sl.mediaScale??100}|${sl.mediaFit||'cover'}|${sl.mediaLoop!==false}|${sl.mediaAutoPlay!==false}|${sl.mediaLoopMode||'normal'}|${sl.mediaLoopFade??1}`;
+  return `${src}|${sl.mediaOffX??50}|${sl.mediaOffY??50}|${sl.mediaScale??100}|${sl.mediaFit||'cover'}|${sl.mediaLoop!==false}|${sl.mediaAutoPlay!==false}|${sl.mediaLoopMode||'normal'}|${sl.mediaLoopFade??1}|${_trimS(sl)}|${_trimE(sl)}`;
 }
 
 // ── 송출 중 편집 미리보기의 새 영상은 송출 화면의 전환이 끝난 뒤 연다 ──
@@ -4036,7 +4153,7 @@ function fillL(L, sl){
         applyBgStyle(v); medEl.appendChild(v);
         // 편집 미리보기는 보통 반복에 브라우저 기본 반복을 쓴다 (영상 디코더를 하나만 써서 송출 화면 몫을 남긴다)
         if(window.VideoLoop) VideoLoop.attach(v,{loop:sl.mediaLoop!==false, mode:sl.mediaLoopMode, fade:sl.mediaLoopFade,
-          seamless:false, isFollower:()=>_isPreviewFollowingOut(v)});
+          start:_trimS(sl), end:_trimE(sl), seamless:false, isFollower:()=>_isPreviewFollowingOut(v)});
         if(_hold) _holdPreviewVideo(v,sl.mediaURL);
       }
     }
@@ -4056,18 +4173,31 @@ function groupVideoSpecOf(s){
   const g=s?getGrp(s.groupId):null;
   const bg=g&&g.bg;
   if(!bg||bg.mediaType!=='video'||!bg.mediaURL) return null;
-  if(s.mediaType!=='video'||!slideBgMatchesGroup(s,bg)) return null;
-  if((s.mediaAudioEnabled===true)!==(bg.mediaAudioEnabled===true)
-    ||(s.mediaLoop!==false)!==(bg.mediaLoop!==false)
-    ||(s.mediaLoopMode||'normal')!==(bg.mediaLoopMode||'normal')
-    ||(s.mediaLoopFade??1)!==(bg.mediaLoopFade??1)
-    ||(s.mediaAutoPlay!==false)!==(bg.mediaAutoPlay!==false)) return null;
+  if(s.mediaType!=='video'||!slideBgMatchesGroup(s,bg)||!_sameVideoOpts(s,bg)) return null;
   return {
     key:_getMediaId(bg.mediaURL), url:bg.mediaURL, fit:bg.mediaFit||'cover',
     audio:bg.mediaAudioEnabled===true, loop:bg.mediaLoop!==false,
     loopMode:bg.mediaLoopMode||'normal', loopFade:bg.mediaLoopFade??1,
+    trimStart:_trimS(bg), trimEnd:_trimE(bg),
     autoPlay:bg.mediaAutoPlay!==false
   };
+}
+
+/** 영상 설정(소리·반복·자동 재생·재생 구간)이 같은지 */
+function _sameVideoOpts(s,bg){
+  return (s.mediaAudioEnabled===true)===(bg.mediaAudioEnabled===true)
+    &&(s.mediaLoop!==false)===(bg.mediaLoop!==false)
+    &&(s.mediaLoopMode||'normal')===(bg.mediaLoopMode||'normal')
+    &&(s.mediaLoopFade??1)===(bg.mediaLoopFade??1)
+    &&_trimS(s)===_trimS(bg)&&_trimE(s)===_trimE(bg)
+    &&(s.mediaAutoPlay!==false)===(bg.mediaAutoPlay!==false);
+}
+/** 배경의 영상 설정을 슬라이드에 옮긴다 */
+function _copyVideoOpts(s,bg){
+  s.mediaAudioEnabled=bg.mediaAudioEnabled===true;
+  s.mediaLoop=bg.mediaLoop!==false; s.mediaLoopMode=bg.mediaLoopMode||'normal'; s.mediaLoopFade=bg.mediaLoopFade??1;
+  s.mediaTrimStart=_trimS(bg); s.mediaTrimEnd=_trimE(bg);
+  s.mediaAutoPlay=bg.mediaAutoPlay!==false;
 }
 
 let _gbgPreview=null;
@@ -4219,6 +4349,11 @@ function renderSlide(fade=false){
     lt.className='ltag';
 }
   setTimeout(()=>{ scrollCurSlideIntoView(); },40);
+  // 다른 슬라이드로 넘어가면 이전 슬라이드의 텍스트 선택은 풀고, 같은 슬라이드면 다시 그린 화면에 선택 표시를 되살린다
+  if(keyboardSelectedText){
+    if(keyboardSelectedText.slideId!==sl.id) clearKeyboardTextSelection();
+    else restoreKeyboardSelection();
+  }
   updateSlideEditBar();
   updateFrameHead();
   _syncMarkerLine();
@@ -5139,10 +5274,10 @@ function closeScreen(){
 function _outVideoOf(s,orig){
   if(!s) return null;
   const gv=orig?groupVideoSpecOf(s):bgVideoSpecOf(s);
-  if(gv) return gv.key?{key:gv.key,url:gv.url}:null;
+  if(gv) return gv.key?{key:gv.key,url:gv.url,start:gv.trimStart||0}:null;
   if(s.mediaType!=='video'||!s.mediaURL) return null;
   const id=_getMediaId(s.mediaURL);
-  return id?{key:id,url:s.mediaURL}:null;
+  return id?{key:id,url:s.mediaURL,start:_trimS(s)}:null;
 }
 
 /**
@@ -5161,7 +5296,7 @@ function _upcomingVideos(){
   if(now) seen.add(now.key);
   if(_lbPrev!=='orig'&&_lbPrev!==_lbEffLive()){
     const sp=_lbSlotSpec(_lbPrev);
-    if(sp&&sp.type==='video') add({key:_getMediaId(sp.url),url:sp.url});
+    if(sp&&sp.type==='video') add({key:_getMediaId(sp.url),url:sp.url,start:sp.trimStart||0});
   }
   // 배경 컨트롤로 다른 배경을 송출 중이면, '0 원래 배경'으로 돌아올 때 슬라이드 영상이 멈춘 자리에서 바로 이어지게 남겨 둔다
   if(_lbEffLive()!=='orig') add(_outVideoOf(cur,true));
@@ -5195,7 +5330,7 @@ let _upSentKey='';   // 모든 송출 화면에 마지막으로 알린 '곧 나�
 function _upcomingPayload(to){
   const up=_upcomingVideos();
   if(to===undefined) _upSentKey=up.map(v=>v.key).join(',');
-  return up.map(v=>({key:v.key,url:_upURL(v.key,v.url)}));
+  return up.map(v=>({key:v.key,url:_upURL(v.key,v.url),start:v.start||0}));
 }
 
 /**
@@ -5299,6 +5434,8 @@ function buildScreenSlideFields(s){
     mLoop:s.mediaLoop!==false,
     mLoopMode:s.mediaLoopMode||'normal',
     mLoopFade:s.mediaLoopFade??1,
+    mTrimStart:_trimS(s),
+    mTrimEnd:_trimE(s),
     mAutoPlay:s.mediaAutoPlay!==false,
     mOffX:s.mediaOffX??50,
     mOffY:s.mediaOffY??50,
@@ -6133,6 +6270,7 @@ function applyGroupBgToSlide(s,bg){
   s.mediaFit=bg.mediaFit||'cover';
   s.mediaAudioEnabled=bg.mediaAudioEnabled===true;
   s.mediaLoop=bg.mediaLoop!==false; s.mediaLoopMode=bg.mediaLoopMode||'normal'; s.mediaLoopFade=bg.mediaLoopFade??1;
+  s.mediaTrimStart=_trimS(bg); s.mediaTrimEnd=_trimE(bg);
   s.mediaAutoPlay=bg.mediaAutoPlay!==false;
   s.bgColor=bg.bgColor||null;
   s.chromaKey=bg.chromaKey===true;
@@ -6242,7 +6380,7 @@ function _bgThumbEl(t){
   if(t.rainbow) d.style.background='conic-gradient(#f87171,#fbbf24,#34d399,#60a5fa,#a78bfa,#f87171)';
   if(t.image) d.style.backgroundImage='url("'+t.image+'")';
   if(t.video) d.innerHTML=videoThumbHTML(t.video);
-  if(t.plus){ d.style.cssText+='background:var(--surface2);border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:15px;'; d.textContent='＋'; }
+  if(t.plus||t.icon){ d.style.cssText+='background:var(--surface2);border-style:dashed;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:15px;'; d.textContent=t.icon||'＋'; }
   return d;
 }
 
@@ -6304,10 +6442,17 @@ function _makeBgThumb(url){
   });
 }
 
-function _mediaBg(label,url,libId,isVideo){
+/** 영상 재생 구간(초): 시작 / 끝(0 = 영상 끝까지) */
+function _trimS(o){ const n=+(o&&o.mediaTrimStart); return Number.isFinite(n)&&n>0?Math.round(n*10)/10:0; }
+function _trimE(o){ const n=+(o&&o.mediaTrimEnd); return Number.isFinite(n)&&n>0?Math.round(n*10)/10:0; }
+
+/** lib: 내 배경 보관함 항목 (영상이면 거기 저장해 둔 구간을 이어받는다) */
+function _mediaBg(label,url,libId,isVideo,lib){
   return {kind:'media',label,bgColor:null,chromaKey:false,mediaURL:url,libId,
     mediaType:isVideo?'video':'image',mediaFit:'cover',
-    mediaAudioEnabled:false,mediaLoop:true,mediaAutoPlay:true,mediaLoopMode:'normal',mediaLoopFade:1};
+    mediaAudioEnabled:false,mediaLoop:true,mediaAutoPlay:true,mediaLoopMode:'normal',mediaLoopFade:1,
+    mediaTrimStart:isVideo&&lib?_trimS({mediaTrimStart:lib.trimStart}):0,
+    mediaTrimEnd:isVideo&&lib?_trimE({mediaTrimEnd:lib.trimEnd}):0};
 }
 
 /**
@@ -6345,7 +6490,28 @@ function createBgPicker(id,o){
       </select>
       <select id="${id}bgLoopFade" class="vLoopSel" title="페이드 길이">
         <option value="0.5">0.5초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option>
-      </select>${o.autoPlay?`
+      </select>
+      <div class="vTrim">
+        <div class="vTrimTop">
+          <span class="vTrimTitle">✂ 재생 구간</span>
+          <span class="vTrimInfo" id="${id}bgTrimInfo"></span>
+          <button type="button" class="vTrimBtn" id="${id}bgTrimReset" title="자른 구간을 없애고 영상 전체를 재생">전체 재생</button>
+        </div>
+        <div class="vTrimBar" id="${id}bgTrimBar" title="양쪽 손잡이를 끌어 재생할 구간을 정하세요 · 막대를 누르면 미리보기가 그 위치로 이동">
+          <div class="vTrimSel" id="${id}bgTrimSel"></div>
+          <div class="vTrimPos" id="${id}bgTrimPos"></div>
+          <div class="vTrimH" data-h="s" id="${id}bgTrimHS" title="시작 위치 (끌어서 조절)"></div>
+          <div class="vTrimH" data-h="e" id="${id}bgTrimHE" title="끝 위치 (끌어서 조절)"></div>
+        </div>
+        <div class="vTrimRow">
+          <label>시작 <input type="text" class="vTrimNum" id="${id}bgTrimS" title="예: 5 · 1:05 · 1:05.5"></label>
+          <button type="button" class="vTrimBtn" id="${id}bgTrimSetS" title="미리보기 영상의 지금 위치를 시작으로">◀ 지금 위치</button>
+          <span class="vTrimSep">~</span>
+          <label>끝 <input type="text" class="vTrimNum" id="${id}bgTrimE" title="예: 20 · 1:20 · 1:20.5"></label>
+          <button type="button" class="vTrimBtn" id="${id}bgTrimSetE" title="미리보기 영상의 지금 위치를 끝으로">지금 위치 ▶</button>
+        </div>
+        <div class="vTrimHint">정한 구간만 반복 재생합니다 (송출 화면·배경 컨트롤 포함). 내 배경에 있는 영상이면 다음에 고를 때도 이 구간이 적용돼요.</div>
+      </div>${o.autoPlay?`
       <select id="${id}bgAutoPlay" class="vLoopSel" style="flex-basis:100%;" title="재생 방식">
         <option value="true">자동 재생 (슬라이드 전환 시 바로 재생)</option>
         <option value="false">클릭 시 재생 (한 번 클릭하면 시작)</option>
@@ -6409,7 +6575,7 @@ function createBgPicker(id,o){
       opts.push({head:'내 배경 (예전에 넣은 사진·영상)'});
       _bgLib.forEach(it=>opts.push({key:'lib:'+it.id,label:it.name||(it.type==='video'?'영상':'사진'),
         thumb:it.type==='video'?{video:it.url}:{image:it.thumb||it.url},
-        action:()=>pickLib(it), del:()=>deleteLib(it)}));
+        action:()=>pickLib(it), lib:it, del:()=>deleteLib(it)}));
       opts.push({sep:true});
     }
     if(bg&&bg.kind==='media'&&keyOf(bg)==='media'){
@@ -6450,8 +6616,13 @@ function createBgPicker(id,o){
     if(bg&&bg.mediaURL&&bg.mediaType==='video'){
       const v=document.createElement('video'); v.src=bg.mediaURL; v.muted=true; v.autoplay=true; v.playsInline=true;
       pv.insertBefore(v,pv.firstChild);
-      if(window.VideoLoop) VideoLoop.attach(v,{loop:bg.mediaLoop!==false,mode:bg.mediaLoopMode,fade:bg.mediaLoopFade,seamless:false});
+      if(window.VideoLoop) VideoLoop.attach(v,{loop:bg.mediaLoop!==false,mode:bg.mediaLoopMode,fade:bg.mediaLoopFade,seamless:false,
+        start:_trimS(bg),end:_trimE(bg)});
+      // 구간 막대에 쓸 영상 길이
+      if(trim.url!==bg.mediaURL){ trim.url=bg.mediaURL; trim.dur=0; }
+      v.addEventListener('loadedmetadata',()=>{ if(p.bg===bg&&isFinite(v.duration)){ trim.dur=v.duration; renderTrim(); } },{once:true});
     }
+    startTrimPos();
     const txt=pv.querySelector('.pvTxt');
     txt.textContent=bg?'가사 미리보기':o.noneText;
     txt.style.marginBottom=bg?'':'20px';
@@ -6474,7 +6645,143 @@ function createBgPicker(id,o){
     fSel.value=String(bg.mediaLoopFade??1);
     fSel.style.display=(bg.mediaLoop!==false&&bg.mediaLoopMode==='crossfade')?'':'none';
     if(o.autoPlay) $('bgAutoPlay').value=String(bg.mediaAutoPlay!==false);
+    renderTrim();
   }
+
+  // ── 재생 구간 자르기 ──
+  // 막대 위 두 손잡이(시작·끝)를 끌거나, 시간을 입력하거나, 미리보기를 보다가 '지금 위치'를 눌러 정한다.
+  // 손잡이를 끄는 동안엔 미리보기 영상을 멈추고 그 위치의 장면을 보여 준다. 놓으면 그 구간으로 다시 재생한다.
+  const TRIM_MIN=0.5;   // 가장 짧은 구간(초)
+  const trim={url:null,dur:0,drag:null,raf:0};
+  const pvVideo=()=>{ const v=$('bgPreview').querySelector('video:not([data-loop-twin])'); return v&&window.VideoLoop?VideoLoop.active(v):v; };
+  const fmtT=t=>{ t=Math.max(0,Math.round((+t||0)*10)/10); const m=Math.floor(t/60), s=(t-m*60).toFixed(1); return m+':'+(s.length<4?'0':'')+s; };
+  const parseT=str=>{
+    const m=String(str||'').trim().replace(/[초s]$/,'').match(/^(?:(\d+):)?(\d+(?:\.\d*)?)$/);
+    if(!m) return null;
+    return (m[1]?parseInt(m[1],10)*60:0)+parseFloat(m[2]);
+  };
+  /** 지금 구간 (끝은 실제 초. 영상 길이를 모르면 0일 수 있다) */
+  const curTrim=()=>{ const bg=p.bg; return {s:_trimS(bg), e:_trimE(bg)||trim.dur}; };
+
+  function renderTrim(){
+    const bg=p.bg;
+    if(!bg||bg.mediaType!=='video') return;
+    const d=trim.dur, bar=$('bgTrimBar');
+    const {s,e}=trim.drag?trim.drag:curTrim();
+    bar.classList.toggle('wait',!d);
+    const pct=t=>(d?Math.max(0,Math.min(100,t/d*100)):0)+'%';
+    $('bgTrimSel').style.left=pct(s);
+    $('bgTrimSel').style.width=d?(Math.max(0,(e-s)/d*100)+'%'):'100%';
+    $('bgTrimHS').style.left=pct(s);
+    $('bgTrimHE').style.left=d?pct(e):'100%';
+    const trimmed=_trimS(bg)>0||_trimE(bg)>0;
+    $('bgTrimInfo').textContent=!d?'영상 길이를 읽는 중…'
+      :(trim.drag||trimmed)?fmtT(s)+' ~ '+fmtT(e)+' ('+(e-s).toFixed(1)+'초 / 전체 '+fmtT(d)+')'
+      :'전체 '+fmtT(d);
+    $('bgTrimReset').style.visibility=trimmed?'':'hidden';
+    const si=$('bgTrimS'), ei=$('bgTrimE');
+    if(document.activeElement!==si) si.value=fmtT(s);
+    if(document.activeElement!==ei) ei.value=d||_trimE(bg)?fmtT(e):'';
+  }
+
+  /** 미리보기 재생 위치 표시 */
+  function startTrimPos(){
+    cancelAnimationFrame(trim.raf);
+    const tick=()=>{
+      const v=pvVideo(), pos=$('bgTrimPos');
+      if(!v||!pos.isConnected){ trim.raf=0; pos.style.display='none'; return; }
+      pos.style.display=trim.dur?'':'none';
+      if(trim.dur) pos.style.left=Math.max(0,Math.min(100,v.currentTime/trim.dur*100))+'%';
+      trim.raf=requestAnimationFrame(tick);
+    };
+    trim.raf=requestAnimationFrame(tick);
+  }
+
+  /** 구간을 정한다. 영상 끝까지면 끝은 0(끝까지)으로 저장한다 */
+  function commitTrim(s,e){
+    const bg=p.bg;
+    if(!bg||bg.mediaType!=='video') return;
+    const d=trim.dur;
+    s=Math.max(0,Math.round((+s||0)*10)/10);
+    e=Math.round((+e||0)*10)/10;
+    if(d){ s=Math.min(s,Math.max(0,d-TRIM_MIN)); if(!e||e>=d-0.05) e=0; }
+    if(s<0.05) s=0;
+    if(e&&e<s+TRIM_MIN){ toast('구간은 '+TRIM_MIN+'초보다 길어야 합니다'); renderTrim(); return; }
+    if(s===_trimS(bg)&&e===_trimE(bg)){ renderTrim(); return; }
+    bg.mediaTrimStart=s; bg.mediaTrimEnd=e;
+    render();
+    if(o.onChange) o.onChange(bg);
+    // 내 배경 보관함의 영상이면 그 항목에도 기억해 둔다 (다음에 고를 때·배경 컨트롤 칸에서도 이 구간)
+    const it=bg.libId&&_bgLib.find(x=>x.id===bg.libId);
+    if(it&&window.bgLibraryAPI?.setTrim){
+      window.bgLibraryAPI.setTrim(it.id,s,e).then(res=>{
+        if(!res||!res.ok) return;
+        it.trimStart=s; it.trimEnd=e;
+        if(typeof renderLiveBgUI==='function') renderLiveBgUI();
+      }).catch(err=>console.warn('구간 저장 실패:',err));
+    }
+  }
+
+  /** 막대 위 x좌표 → 영상 시간 */
+  const barTime=ev=>{ const r=$('bgTrimBar').getBoundingClientRect(); return Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*trim.dur; };
+
+  $('bgTrimBar').addEventListener('pointerdown',ev=>{
+    if(!trim.dur||ev.button!==0) return;
+    ev.preventDefault();
+    const h=ev.target.dataset&&ev.target.dataset.h;
+    const v=pvVideo();
+    if(!h){
+      // 막대를 누르면 미리보기를 그 위치로 (구간 안으로)
+      const {s,e}=curTrim();
+      if(v) v.currentTime=Math.max(s,Math.min(e-0.1,barTime(ev)));
+      return;
+    }
+    const bar=$('bgTrimBar');
+    bar.setPointerCapture(ev.pointerId);
+    ev.target.classList.add('drag');
+    trim.drag={...curTrim(),h,el:ev.target};
+    // 끄는 동안은 반복을 떼고 멈춰서 손잡이 위치의 장면을 보여 준다
+    let pv=v;
+    if(pv&&window.VideoLoop){ const m=$('bgPreview').querySelector('video:not([data-loop-twin])'); pv=VideoLoop.detach(m); }
+    if(pv) pv.pause();
+    const move=e2=>{
+      const t=barTime(e2), dr=trim.drag;
+      if(dr.h==='s') dr.s=Math.max(0,Math.min(t,dr.e-TRIM_MIN));
+      else dr.e=Math.min(trim.dur,Math.max(t,dr.s+TRIM_MIN));
+      if(pv&&!pv.seeking) pv.currentTime=dr.h==='s'?dr.s:Math.max(0,dr.e-0.05);
+      renderTrim();
+    };
+    const up=()=>{
+      bar.removeEventListener('pointermove',move);
+      bar.removeEventListener('pointerup',up);
+      bar.removeEventListener('pointercancel',up);
+      const dr=trim.drag; trim.drag=null;
+      dr.el.classList.remove('drag');
+      const before=curTrim();
+      commitTrim(dr.s,dr.e);
+      // 바뀐 게 없으면(살짝 누르기만 함) 미리보기를 다시 재생
+      const after=curTrim();
+      if(before.s===after.s&&before.e===after.e) render();
+    };
+    bar.addEventListener('pointermove',move);
+    bar.addEventListener('pointerup',up);
+    bar.addEventListener('pointercancel',up);
+  });
+  const onTimeInput=which=>ev=>{
+    const t=parseT(ev.target.value);
+    const {s,e}=curTrim();
+    if(t===null){ toast('시간은 5, 1:05, 1:05.5 처럼 입력하세요'); renderTrim(); return; }
+    if(which==='s') commitTrim(t,_trimE(p.bg)); else commitTrim(s,t);
+  };
+  ['S','E'].forEach(k=>{
+    const inp=$('bgTrim'+k);
+    inp.addEventListener('change',onTimeInput(k.toLowerCase()));
+    inp.addEventListener('keydown',ev=>{ if(ev.key==='Enter'&&!ev.isComposing){ ev.preventDefault(); inp.blur(); } });
+    inp.addEventListener('blur',()=>setTimeout(renderTrim,0));
+  });
+  $('bgTrimSetS').onclick=()=>{ const v=pvVideo(); if(v) commitTrim(v.currentTime,_trimE(p.bg)); };
+  $('bgTrimSetE').onclick=()=>{ const v=pvVideo(); if(v) commitTrim(_trimS(p.bg),v.currentTime); };
+  $('bgTrimReset').onclick=()=>commitTrim(0,0);
 
   /** 영상 설정 하나를 바꾼다. replay면 미리보기 영상을 새 설정으로 다시 튼다 */
   function setOpt(field,val,replay){
@@ -6498,12 +6805,18 @@ function createBgPicker(id,o){
       it.appendChild(_bgThumbEl(x.thumb));
       const lb=document.createElement('span'); lb.textContent=x.label; it.appendChild(lb);
       if(x.key===key){ const c=document.createElement('span'); c.className='chk'; c.textContent='✓'; it.appendChild(c); }
+      if(x.lib) it.appendChild(_bgLibRenameBtn(it,lb,x.lib,name=>{
+        // 지금 고른 배경이 이 항목이면 표시 이름도 바꾼다
+        if(p.bg&&p.bg.libId===x.lib.id){ p.bg.label=name; if(o.onChange) o.onChange(p.bg); renderBtn(); }
+        renderLiveBgUI();
+      }));
       if(x.del){
         const d=document.createElement('span'); d.className='del'; d.textContent='✕'; d.title='라이브러리에서 삭제';
         d.onclick=ev=>{ ev.stopPropagation(); x.del(); };
         it.appendChild(d);
       }
       it.onclick=()=>{
+        if(it.classList.contains('renaming')) return;
         closeMenu();
         if(x.action) x.action();
         else if(x.key==='none') set(null);
@@ -6544,7 +6857,7 @@ function createBgPicker(id,o){
 
   async function bgFromFile(file){
     const isVideo=file.type.startsWith('video');
-    let url=null, libId=null;
+    let url=null, libId=null, libIt=null;
     if(isVideo){
       // 라이브러리에 저장한 뒤 그 사본을 쓴다 (영상 파일을 두 번 쓰지 않도록)
       const lib=await _addBgLib({name:file.name,type:'video',ext:(file.name.split('.').pop()||'mp4').toLowerCase(),data:await file.arrayBuffer()});
@@ -6552,7 +6865,7 @@ function createBgPicker(id,o){
         const same=o.sameLibBg&&o.sameLibBg(lib.id);
         if(same){ toast('배경 파일 불러오기 완료 ✓'); return same; }
         const res=await window.bgLibraryAPI.use(lib.id).catch(()=>null);
-        if(res&&res.ok&&res.url){ url=res.url; libId=lib.id; }
+        if(res&&res.ok&&res.url){ url=res.url; libId=lib.id; libIt=lib; }
       }
       if(!url) url=await _readGroupBgVideo(file);
     }else{
@@ -6561,7 +6874,7 @@ function createBgPicker(id,o){
       if(lib) libId=lib.id;
     }
     toast(libId?'배경 파일 불러오기 완료 ✓ 내 배경에 저장됨':'배경 파일 불러오기 완료 ✓');
-    return _mediaBg(file.name,url,libId,isVideo);
+    return _mediaBg(file.name,url,libId,isVideo,libIt);
   }
 
   function loadFile(file){
@@ -6577,7 +6890,7 @@ function createBgPicker(id,o){
       if(same) return same;
       const res=await window.bgLibraryAPI.use(it.id);
       if(!res||!res.ok||!res.url){ await refreshBgLib(); throw new Error(res&&res.message||'배경을 불러올 수 없습니다.'); }
-      return _mediaBg(it.name,res.url,it.id,it.type==='video');
+      return _mediaBg(it.name,res.url,it.id,it.type==='video',it);
     },'배경을 불러오는 중 오류가 발생했습니다.');
   }
 
@@ -6653,6 +6966,10 @@ let _lbSaveTimer=null;
 let _lbBrightRaf=null;
 let _lbPvKey='';          // 미리보기 화면에 지금 그려 둔 배경 (같으면 다시 만들지 않는다)
 let _lbFileSlot=-1;       // 파일 선택 창을 연 칸
+let _lbRenaming=-1;       // 이름을 바꾸는 중인 칸 (-1: 없음)
+let _lbRenameDraft='';    // 입력 중인 이름 (그 사이 칸 목록을 다시 그려도 이어서 입력)
+let _lbRenameStarted=false;  // 입력칸을 이미 한 번 띄웠는지 (다시 그릴 때 전체 선택하지 않도록)
+let _lbGridRebuilding=false;  // 칸 목록을 다시 그리는 중 (사라지는 입력칸의 blur를 저장으로 보지 않는다)
 const LB_BRIGHT_RESET_SECS=1;  // '원래 밝기' 버튼으로 100%까지 돌아가는 시간(초)
 let _lbBrightAnim=null;   // 원래 밝기로 돌아가는 동안 슬라이더·숫자를 움직이는 중 { raf, shown(표시 중인 %) }
 
@@ -6712,7 +7029,8 @@ function _lbSlotSpec(i){
     if(!it||!it.url) return null;
     const isVideo=it.type==='video';
     return {type:isVideo?'video':'image',url:it.url,label:it.name||s.label||(isVideo?'영상':'사진'),
-      thumb:isVideo?{video:it.url}:{image:it.thumb||it.url}};
+      thumb:isVideo?{video:it.url}:{image:it.thumb||it.url},
+      trimStart:isVideo?_trimS({mediaTrimStart:it.trimStart}):0, trimEnd:isVideo?_trimE({mediaTrimEnd:it.trimEnd}):0};
   }
   if(s.kind==='preset'){
     const pr=GROUP_BG_PRESETS.find(p=>p.id===s.presetId);
@@ -6730,10 +7048,10 @@ function _lbOrigSpec(){
   const s=getFlat()[curIdx];
   const label='원래 배경';
   const gv=s?groupVideoSpecOf(s):null;
-  if(gv) return {type:'video',url:gv.url,label,thumb:{video:gv.url}};
+  if(gv) return {type:'video',url:gv.url,label,thumb:{video:gv.url},trimStart:gv.trimStart,trimEnd:gv.trimEnd};
   if(s&&s.mediaURL){
     return s.mediaType==='video'
-      ? {type:'video',url:s.mediaURL,label,thumb:{video:s.mediaURL}}
+      ? {type:'video',url:s.mediaURL,label,thumb:{video:s.mediaURL},trimStart:_trimS(s),trimEnd:_trimE(s)}
       : {type:'image',url:s.mediaURL,label,thumb:{image:s.mediaURL}};
   }
   const color=(s&&s.bgColor)||'#000000';
@@ -6766,9 +7084,11 @@ function _withLiveBg(s){
   if(!s||t==='orig') return s;
   const sp=_lbSlotSpec(t);
   const out={...s,mediaOffX:50,mediaOffY:50,mediaScale:100,mediaFit:'cover',
-    mediaAudioEnabled:false,mediaLoop:true,mediaLoopMode:'crossfade',mediaLoopFade:LIVE_BG_LOOP_FADE,mediaAutoPlay:true};
+    mediaAudioEnabled:false,mediaLoop:true,mediaLoopMode:'crossfade',mediaLoopFade:LIVE_BG_LOOP_FADE,mediaAutoPlay:true,
+    mediaTrimStart:0,mediaTrimEnd:0};
   if(sp.type==='color') return {...out,mediaURL:null,mediaType:null,bgColor:sp.color,chromaKey:sp.chromaKey};
-  return {...out,mediaURL:sp.url,mediaType:sp.type,bgColor:null,chromaKey:false};
+  return {...out,mediaURL:sp.url,mediaType:sp.type,bgColor:null,chromaKey:false,
+    mediaTrimStart:sp.trimStart||0,mediaTrimEnd:sp.trimEnd||0};
 }
 
 /** 송출에서 슬라이드 뒤로 이어 재생할 영상: 라이브 배경 영상(페이드 반복) > 그룹 배경 영상 */
@@ -6777,7 +7097,8 @@ function bgVideoSpecOf(s){
   if(t==='orig') return groupVideoSpecOf(s);
   const sp=_lbSlotSpec(t);
   if(sp.type!=='video') return null;
-  return {key:_getMediaId(sp.url),url:sp.url,fit:'cover',audio:false,loop:true,loopMode:'crossfade',loopFade:LIVE_BG_LOOP_FADE,autoPlay:true};
+  return {key:_getMediaId(sp.url),url:sp.url,fit:'cover',audio:false,loop:true,loopMode:'crossfade',loopFade:LIVE_BG_LOOP_FADE,autoPlay:true,
+    trimStart:sp.trimStart||0,trimEnd:sp.trimEnd||0};
 }
 
 /** 배경 컨트롤 숫자키인지: 수정키 없는 0~9 (다음/이전 슬라이드·그룹 키로 지정한 숫자는 그쪽이 우선) */
@@ -6915,6 +7236,7 @@ function _lbSetSlot(i,slot){
   const idOf=x=>x.libId||x.presetId||x.colorId;
   const same=!!(old&&slot&&old.kind===slot.kind&&idOf(old)===idOf(slot));
   _lbState.slots[i]=slot?{...slot,brightness:same?old.brightness:100}:null;
+  if(_lbRenaming===i) _lbRenaming=-1;
   saveLiveBg();
   if(_lbLive===i){
     if(!slot) _lbLive='orig';
@@ -6951,6 +7273,129 @@ async function _lbAssignFile(i,file){
     console.error('배경 컨트롤 파일 지정 실패:',err);
     toast('배경 파일을 읽지 못했습니다: '+(err?.message||err));
   }
+}
+
+// ── 칸 이름 바꾸기 (칸 아래쪽 이름 자리에 입력칸을 띄운다) ──
+
+function _lbStartRename(i){
+  const s=_lbState.slots[i], sp=_lbSlotSpec(i);
+  if(!sp||s.kind!=='lib') return;   // 이름을 바꿀 수 있는 건 내 배경(직접 넣은 사진·영상)뿐
+  _lbRenaming=i;
+  _lbRenameStarted=false;
+  _lbRenameDraft=sp.label||'';
+  _lbRenderGrid();
+}
+
+function _lbRenameInput(i){
+  const inp=document.createElement('input');
+  inp.type='text'; inp.className='lbRename'; inp.maxLength=200;
+  inp.value=_lbRenameDraft; inp.placeholder='이름'; inp.title='Enter: 저장 · Esc: 취소 (비우면 원래 이름)';
+  let done=false;
+  const finish=commit=>{ if(done) return; done=true; _lbFinishRename(i,inp.value,commit); };
+  inp.oninput=()=>{ _lbRenameDraft=inp.value; };
+  inp.onkeydown=e=>{
+    e.stopPropagation();
+    if(e.isComposing) return;   // 한글 조합 중 Enter는 글자 확정용
+    if(e.key==='Enter'){ e.preventDefault(); finish(true); }
+    else if(e.key==='Escape'){ e.preventDefault(); finish(false); }
+  };
+  inp.onblur=()=>{ if(inp.isConnected&&!_lbGridRebuilding) finish(true); else done=true; };
+  ['click','dblclick','pointerdown','mousedown'].forEach(t=>inp.addEventListener(t,e=>e.stopPropagation()));
+  // 처음 열 때만 전체 선택하고, 입력 중 다시 그려진 경우엔 커서를 끝에 둔다
+  const fresh=!_lbRenameStarted; _lbRenameStarted=true;
+  setTimeout(()=>{
+    if(!inp.isConnected) return;
+    inp.focus();
+    if(fresh) inp.select(); else inp.setSelectionRange(inp.value.length,inp.value.length);
+  },0);
+  return inp;
+}
+
+function _lbFinishRename(i,value,commit){
+  if(_lbRenaming!==i) return;
+  _lbRenaming=-1;
+  const s=_lbState.slots[i];
+  const lib=commit&&s&&s.kind==='lib'&&_bgLib.find(x=>x.id===s.libId);
+  // 칸이 아니라 그 배경(내 배경 보관함 항목)의 이름을 바꾼다 → 같은 배경을 쓰는 모든 칸·목록에 반영
+  if(lib) _bgLibRename(lib,value,renderLiveBgUI);
+  renderLiveBgUI();
+}
+
+/**
+ * 내 배경 보관함 항목의 이름을 바꾼다. 비었거나 같으면 그대로.
+ * @param {Function} [onDone] - 바꾼 뒤 부른다 (새 이름을 넘긴다)
+ */
+async function _bgLibRename(lib,value,onDone){
+  const name=String(value||'').trim().slice(0,200);
+  if(!lib||!name||name===lib.name||!window.bgLibraryAPI?.rename) return false;
+  try{
+    const res=await window.bgLibraryAPI.rename(lib.id,name);
+    if(!res||!res.ok) throw new Error(res&&res.message||'이름 바꾸기 실패');
+  }catch(e){
+    console.warn('배경 이름 바꾸기 실패:',e);
+    toast('이름을 바꾸지 못했습니다');
+    return false;
+  }
+  await refreshBgLib();
+  toast('이름 바뀜: '+name);
+  if(onDone) onDone(name);
+  return true;
+}
+
+/**
+ * 배경 메뉴(#bgMenu)의 내 배경 항목에 붙이는 ✎ 버튼. 누르면 그 줄에서 바로 이름을 바꾼다.
+ * Enter·다른 곳 클릭: 저장 / Esc: 취소
+ */
+function _bgLibRenameBtn(row,lb,lib,onDone){
+  const b=document.createElement('span');
+  b.className='ren'; b.textContent='✎'; b.title='이름 바꾸기';
+  b.onclick=ev=>{
+    ev.stopPropagation();
+    if(row.classList.contains('renaming')) return;
+    row.classList.add('renaming');
+    const inp=document.createElement('input');
+    inp.type='text'; inp.className='gmBgRename'; inp.maxLength=200; inp.value=lib.name||''; inp.placeholder='이름';
+    lb.replaceWith(inp);
+    let done=false;
+    const finish=commit=>{
+      if(done) return; done=true;
+      row.classList.remove('renaming');
+      const v=inp.value.trim();
+      if(inp.isConnected) inp.replaceWith(lb);
+      if(!commit||!v||v===lib.name) return;
+      const old=lb.textContent;
+      lb.textContent=v;
+      _bgLibRename(lib,v,onDone).then(ok=>{ if(!ok) lb.textContent=old; });
+    };
+    inp.onkeydown=e=>{
+      e.stopPropagation();
+      if(e.isComposing) return;   // 한글 조합 중 Enter는 글자 확정용
+      if(e.key==='Enter'){ e.preventDefault(); finish(true); }
+      else if(e.key==='Escape'){ e.preventDefault(); finish(false); }
+    };
+    inp.onblur=()=>finish(true);
+    ['click','dblclick','pointerdown','mousedown'].forEach(t=>inp.addEventListener(t,e=>e.stopPropagation()));
+    inp.focus(); inp.select();
+  };
+  return b;
+}
+
+/** 내 배경 보관함에서 삭제. 이 배경을 지정한 칸은 비우고, 송출 중이었으면 원래 배경으로 돌아간다 */
+async function _lbDeleteLib(it){
+  if(!it||!window.bgLibraryAPI) return;
+  // 먼저 칸에서 빼서 송출·미리보기가 그 파일을 놓게 한다
+  let n=0;
+  _lbState.slots.forEach((s,i)=>{ if(s&&s.kind==='lib'&&s.libId===it.id){ _lbSetSlot(i,null); n++; } });
+  try{
+    const res=await window.bgLibraryAPI.remove(it.id);
+    if(res&&res.ok===false) throw new Error(res.message||'삭제 실패');
+  }catch(e){
+    console.warn('배경 라이브러리 삭제 실패:',e);
+    toast('내 배경에서 삭제하지 못했습니다');
+  }
+  await refreshBgLib();
+  renderLiveBgUI();
+  toast('"'+(it.name||'배경')+'" 삭제됨'+(n?' · 칸 '+n+'개 비움':''));
 }
 
 // ── 패널 열기·닫기·위치 ──
@@ -7252,7 +7697,7 @@ function _lbRenderPreview(){
   document.getElementById('lbPvTag').textContent=(isLive
     ? (screenOpen?'송출 중':'송출 시작하면 이 배경')
     : '미리보기 · 한 번 더 누르면 송출')+(still?' · 영상 정지 화면':'');
-  const key=sp?sp.type+'|'+(sp.type==='color'?sp.color:sp.url)+(still?'|still':xfade?'|xfade':''):'none';
+  const key=sp?sp.type+'|'+(sp.type==='color'?sp.color:sp.url)+(still?'|still':xfade?'|xfade':'')+'|'+(sp.trimStart||0)+'-'+(sp.trimEnd||0):'none';
   if(key!==_lbPvKey){
     _lbStopPreview();
     _lbPvKey=key;
@@ -7271,7 +7716,9 @@ function _lbRenderPreview(){
       const v=document.createElement('video');
       v.src=sp.url; v.muted=true; v.playsInline=true; v.autoplay=true;
       media.appendChild(v);
-      if(xfade&&window.VideoLoop) VideoLoop.attach(v,{loop:true,mode:'crossfade',fade:LIVE_BG_LOOP_FADE});
+      const tr={start:sp.trimStart||0,end:sp.trimEnd||0};
+      if(xfade&&window.VideoLoop) VideoLoop.attach(v,{loop:true,mode:'crossfade',fade:LIVE_BG_LOOP_FADE,...tr});
+      else if(window.VideoLoop) VideoLoop.attach(v,{loop:true,seamless:false,...tr});
       else v.loop=true;
       v.play().catch(()=>{});
     }
@@ -7325,7 +7772,8 @@ function _lbRenderInfo(){
 function _lbRenderGrid(){
   const grid=document.getElementById('lbGrid');
   if(!grid) return;
-  grid.innerHTML='';
+  _lbGridRebuilding=true;
+  try{ grid.innerHTML=''; }finally{ _lbGridRebuilding=false; }
   const live=_lbEffLive();
   for(let i=0;i<LIVE_BG_SLOTS;i++) grid.appendChild(_lbSlotCard(i,live));
   grid.appendChild(_lbOrigCard(live));
@@ -7343,14 +7791,19 @@ function _lbSlotCard(i,live){
   const slot=_lbState.slots[i], sp=_lbSlotSpec(i);
   const card=_lbCardBase((slot?'':' empty')+(slot&&!sp?' missing':'')+(i===live?' live':i===_lbPrev?' prev':''),String(i+1));
   card.title=slot
-    ? (i+1)+'번: '+(sp?sp.label:'없는 배경')+' · 한 번 누르면 미리보기, 한 번 더 누르면 송출 · ✎ 또는 우클릭: 바꾸기'
+    ? (i+1)+'번: '+(sp?sp.label:'없는 배경')+' · 한 번 누르면 미리보기, 한 번 더 누르면 송출 · ✎ 또는 우클릭: 바꾸기·이름 바꾸기·삭제'
     : (i+1)+'번 칸 · 클릭해서 배경 지정';
   if(sp){
     card.insertBefore(_bgThumbEl(sp.thumb),card.firstChild);
-    const name=document.createElement('div');
-    name.className='lbName';
-    name.textContent=sp.label;
-    card.appendChild(name);
+    if(_lbRenaming===i){
+      card.classList.add('renaming');
+      card.appendChild(_lbRenameInput(i));
+    }else{
+      const name=document.createElement('div');
+      name.className='lbName';
+      name.textContent=sp.label;
+      card.appendChild(name);
+    }
   }else{
     const empty=document.createElement('div');
     empty.className='gmBgThumb none lbEmptyThumb';
@@ -7363,8 +7816,8 @@ function _lbSlotCard(i,live){
     ed.onclick=e=>{ e.stopPropagation(); _lbMenuOpen(i,card); };
     card.appendChild(ed);
   }
-  card.onclick=()=>{ if(slot) liveBgPress(String(i+1)); else _lbMenuOpen(i,card); };
-  card.oncontextmenu=e=>{ e.preventDefault(); _lbMenuOpen(i,card); };
+  card.onclick=()=>{ if(_lbRenaming===i) return; if(slot) liveBgPress(String(i+1)); else _lbMenuOpen(i,card); };
+  card.oncontextmenu=e=>{ e.preventDefault(); if(_lbRenaming!==i) _lbMenuOpen(i,card); };
   // 사진·영상 파일을 칸에 끌어다 놓으면 그 칸에 지정
   const hasFile=e=>[...(e.dataTransfer?.types||[])].includes('Files');
   card.addEventListener('dragover',e=>{
@@ -7438,12 +7891,20 @@ function _lbMenuOpen(i,anchor){
     _bgLib.forEach(it=>items.push({label:it.name||(it.type==='video'?'영상':'사진'),
       thumb:it.type==='video'?{video:it.url}:{image:it.thumb||it.url},
       on:!!cur&&cur.kind==='lib'&&cur.libId===it.id,
-      run:()=>_lbSetSlot(i,{kind:'lib',libId:it.id,label:it.name||''})}));
+      run:()=>_lbSetSlot(i,{kind:'lib',libId:it.id,label:it.name||''}),
+      lib:it, del:()=>_lbDeleteLib(it)}));
     items.push({sep:true});
   }
   items.push({label:'사진·영상 파일 선택…',thumb:{plus:true},
     run:()=>{ _lbFileSlot=i; document.getElementById('lbFile').click(); }});
-  if(cur) items.push({label:'이 칸 비우기',thumb:{none:true},run:()=>_lbSetSlot(i,null)});
+  if(cur){
+    items.push({sep:true});
+    const libIt=cur.kind==='lib'&&_bgLib.find(x=>x.id===cur.libId);
+    if(libIt) items.push({label:'이 배경 이름 바꾸기…',thumb:{icon:'✎'},run:()=>_lbStartRename(i)});
+    items.push({label:'이 칸 비우기',thumb:{none:true},run:()=>_lbSetSlot(i,null)});
+    if(libIt) items.push({label:'이 배경 삭제 (내 배경에서도)',thumb:{none:true},danger:true,
+      confirmLabel:'한 번 더 누르면 삭제',run:()=>_lbDeleteLib(libIt)});
+  }
 
   menu.dataset.owner='LB';
   menu.innerHTML='';
@@ -7451,11 +7912,26 @@ function _lbMenuOpen(i,anchor){
     if(x.sep){ const s=document.createElement('div'); s.className='gmBgSep'; menu.appendChild(s); return; }
     if(x.head){ const h=document.createElement('div'); h.className='gmBgHead'; h.textContent=x.head; menu.appendChild(h); return; }
     const it=document.createElement('div');
-    it.className='gmBgItem'+(x.on?' on':'');
+    it.className='gmBgItem'+(x.on?' on':'')+(x.danger?' danger':'');
     it.appendChild(_bgThumbEl(x.thumb));
     const lb=document.createElement('span'); lb.textContent=x.label; it.appendChild(lb);
     if(x.on){ const c=document.createElement('span'); c.className='chk'; c.textContent='✓'; it.appendChild(c); }
-    it.onclick=()=>{ _lbMenuClose(); x.run(); };
+    if(x.lib) it.appendChild(_bgLibRenameBtn(it,lb,x.lib,()=>renderLiveBgUI()));
+    if(x.del){
+      // 송출 중 화면이 멈추지 않도록 confirm 대신 두 번 눌러 삭제
+      const d=document.createElement('span'); d.className='del'; d.textContent='✕'; d.title='내 배경에서 삭제';
+      d.onclick=ev=>{
+        ev.stopPropagation();
+        if(!d.classList.contains('armed')){ d.classList.add('armed'); d.textContent='삭제?'; d.title='한 번 더 누르면 삭제'; return; }
+        _lbMenuClose(); x.del();
+      };
+      it.appendChild(d);
+    }
+    it.onclick=()=>{
+      if(it.classList.contains('renaming')) return;
+      if(x.confirmLabel&&!it.classList.contains('armed')){ it.classList.add('armed'); lb.textContent=x.confirmLabel; return; }
+      _lbMenuClose(); x.run();
+    };
     menu.appendChild(it);
   });
   // 칸 아래에 펼친다 (아래 공간이 모자라면 위로)
@@ -8389,15 +8865,21 @@ function saveGrp(){
 
   // 배경이 비어 있거나 이전 그룹 배경을 쓰던 슬라이드는 바로 바꾸고, 따로 배경을 넣은 슬라이드는 물어본다
   const oldBg=g.bg||null;
-  const auto=[], own=[];
+  const auto=[], own=[], follow=[];
   slides.forEach(s=>{
-    if(s.groupId!==g.id||slideBgMatchesGroup(s,bg)) return;
+    if(s.groupId!==g.id) return;
+    if(slideBgMatchesGroup(s,bg)){
+      // 같은 배경을 그룹 설정 그대로 쓰던 슬라이드는 영상 설정(반복·재생 구간 등)도 함께 바꾼다
+      if(oldBg&&slideBgMatchesGroup(s,oldBg)&&_sameVideoOpts(s,oldBg)&&!_sameVideoOpts(s,bg)) follow.push(s);
+      return;
+    }
     if(slideBgIsEmpty(s)||(oldBg&&slideBgMatchesGroup(s,oldBg))) auto.push(s);
     else own.push(s);
   });
   const commit=list=>{
     _pushUndo();
     list.forEach(s=>applyGroupBgToSlide(s,bg));
+    follow.forEach(s=>_copyVideoOpts(s,bg));
     g.name=name; g.color=pgColor; g.bg=bg;
     if(list.length) toast('그룹 배경 적용 ✓ '+list.length+'장');
     _finishGrpSave();
@@ -8463,7 +8945,7 @@ function updateSlideEditBar(){
   const fontSel=document.getElementById('barFont');
   const colorInput=document.getElementById('barFontColor');
 
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'&&s.textBoxes){
+  if(_kbSelExtraValid(s)){
     const box=normalizeTextBoxes(s.textBoxes).find(b=>b.id===keyboardSelectedText.boxId);
     if(box){
       if(fszInput&&document.activeElement!==fszInput) fszInput.value=box.fontSize||26;
@@ -8477,7 +8959,7 @@ function updateSlideEditBar(){
   }
 
   let effectTarget=s;
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'&&s.textBoxes){
+  if(_kbSelExtraValid(s)){
     const eBox=normalizeTextBoxes(s.textBoxes).find(b=>b.id===keyboardSelectedText.boxId);
     if(eBox) effectTarget=eBox;
   }
@@ -9955,6 +10437,7 @@ function openSM(editId=null){try{
   pmAudioEnabled=ex?ex.mediaAudioEnabled===true:false;
   pmLoopEnabled=ex?(ex.mediaLoop!==false):true;
   pmLoopMode=ex?(ex.mediaLoopMode||'normal'):'normal'; pmLoopFade=ex?(ex.mediaLoopFade??1):1;
+  pmTrimStart=_trimS(ex); pmTrimEnd=_trimE(ex);
   pmAutoPlay=ex?(ex.mediaAutoPlay!==false):true;
   pmBgColor=ex?ex.bgColor||null:null;
   pmIsChromaKey=ex?ex.chromaKey===true:false;
@@ -10002,7 +10485,8 @@ function _bgOfSlide(s){
   const own={bgColor:s.bgColor||null,chromaKey:s.chromaKey===true,
     mediaURL:s.mediaURL||null,mediaType:s.mediaURL?s.mediaType:null,mediaFit:s.mediaFit||'cover',
     mediaAudioEnabled:s.mediaAudioEnabled===true,mediaLoop:s.mediaLoop!==false,
-    mediaLoopMode:s.mediaLoopMode||'normal',mediaLoopFade:s.mediaLoopFade??1,mediaAutoPlay:s.mediaAutoPlay!==false};
+    mediaLoopMode:s.mediaLoopMode||'normal',mediaLoopFade:s.mediaLoopFade??1,mediaAutoPlay:s.mediaAutoPlay!==false,
+    mediaTrimStart:_trimS(s),mediaTrimEnd:_trimE(s)};
   const g=getGrp(s.groupId);
   if(g&&g.bg&&slideBgMatchesGroup(s,g.bg)) return {...g.bg,...own};
   if(s.mediaURL) return {kind:'media',...s.bgInfo,...own};
@@ -10020,6 +10504,8 @@ function _pmFromBg(bg){
   pmLoopEnabled=!bg||bg.mediaLoop!==false;
   pmLoopMode=bg&&bg.mediaLoopMode||'normal';
   pmLoopFade=bg?(bg.mediaLoopFade??1):1;
+  pmTrimStart=bg&&bg.mediaType==='video'?_trimS(bg):0;
+  pmTrimEnd=bg&&bg.mediaType==='video'?_trimE(bg):0;
   pmAutoPlay=!bg||bg.mediaAutoPlay!==false;
   pmBgColor=bg&&bg.bgColor||null;
   pmIsChromaKey=!!bg&&bg.chromaKey===true;
@@ -10152,7 +10638,6 @@ function _applyOutVideoState(st) {
   // 앞서 옮긴 위치로 가는 중이면 기다린다 (연달아 옮기면 디코더가 밀린다)
   if (vid.seeking) return
 
-  const dur = vid.duration
   const now = Date.now()
   const canSeek = now - _vidLastHardSeek > _vidHardSeekGap()
   if (st.paused) {
@@ -10163,15 +10648,17 @@ function _applyOutVideoState(st) {
   }
 
   // 반복 영상이면 끝↔처음 경계를 넘는 차이를 짧은 쪽으로 계산한다 (이어달리기 반복도 포함)
+  // 구간을 자른 영상은 구간 끝↔구간 시작이 경계
   const looping = window.VideoLoop ? VideoLoop.looping(vid) : vid.loop
-  let target = _outVidNow(st)
-  if (looping) target %= dur
-  else target = Math.min(target, dur)
+  const { s: rs, e: re } = _vidSpan(vid)
+  const span = Math.max(0.1, re - rs)
+  const wrap = t => looping ? (t >= re ? rs + (t - re) % span : t) : Math.min(t, re)
+  let target = wrap(_outVidNow(st))
 
   let diff = target - vid.currentTime
   if (looping) {
-    if (diff > dur / 2) diff -= dur
-    else if (diff < -dur / 2) diff += dur
+    if (diff > span / 2) diff -= span
+    else if (diff < -span / 2) diff += span
   }
 
   const big = Math.abs(diff)
@@ -10179,10 +10666,7 @@ function _applyOutVideoState(st) {
     // 크게 어긋남: 탐색 시간만큼 앞당겨 한 번에 맞춘다
     _vidLastHardSeek = now
     vid.playbackRate = 1
-    let t = target + _vidSeekLag
-    if (looping) t %= dur
-    else t = Math.min(t, dur)
-    _seekPreviewVid(vid, t)
+    _seekPreviewVid(vid, wrap(target + _vidSeekLag))
     if (vid.paused) vid.play().catch(() => {})
     return
   }
@@ -10212,12 +10696,20 @@ function _slideVidToggle() {
   }
 }
 
+/** 진행 바가 보여 줄 범위: 영상의 재생 구간 (자르지 않았으면 처음~끝) */
+function _vidSpan(vid) {
+  const r = window.VideoLoop && VideoLoop.range ? VideoLoop.range(vid) : null
+  const d = vid.duration || 0
+  return (r && r.known) ? { s: r.start, e: r.end } : { s: 0, e: d }
+}
+
 function _prevBarSeek(e) {
   const vid = _getPreviewVid()
   const track = document.getElementById('slideVidTrack')
   if (!vid || !track || !vid.duration) return
   const r = track.getBoundingClientRect()
-  vid.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * vid.duration
+  const { s, e: end } = _vidSpan(vid)
+  vid.currentTime = s + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (end - s)
 }
 
 function _prevBarDown(e) {
@@ -10246,7 +10738,8 @@ function _prevBarMove(e) {
   if (!vid || !track || !tip || !vid.duration) return
   const r = track.getBoundingClientRect()
   const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))
-  tip.textContent = _fmtVT(ratio * vid.duration)
+  const { s, e: end } = _vidSpan(vid)
+  tip.textContent = _fmtVT(ratio * (end - s))
   tip.style.left = (ratio * 100) + '%'
   tip.style.display = 'block'
 }
@@ -10265,8 +10758,11 @@ function _startPrevBar() {
     const timeEl = document.getElementById('slideVidTime')
     const btn = document.getElementById('slideVidPlayBtn')
     if (!vid || !vid.duration) return
-    if (fill) fill.style.width = (vid.currentTime / vid.duration * 100).toFixed(2) + '%'
-    if (timeEl) timeEl.textContent = _fmtVT(vid.currentTime) + ' / ' + _fmtVT(vid.duration)
+    // 구간을 자른 영상은 구간 시작을 0으로 보여 준다
+    const { s, e } = _vidSpan(vid)
+    const len = Math.max(0.001, e - s), pos = Math.max(0, Math.min(len, vid.currentTime - s))
+    if (fill) fill.style.width = (pos / len * 100).toFixed(2) + '%'
+    if (timeEl) timeEl.textContent = _fmtVT(pos) + ' / ' + _fmtVT(len)
     if (btn) btn.textContent = vid.paused ? '▶' : '⏸'
   }
   _prevBarRaf = requestAnimationFrame(tick)
@@ -10626,6 +11122,7 @@ function createBlankSlide(){
     mediaFit:  L?.mediaFit  || 'cover',
     mediaAudioEnabled: L?.mediaAudioEnabled === true,
     mediaLoop: L?.mediaLoop !== false, mediaLoopMode:L?.mediaLoopMode||'normal', mediaLoopFade:L?.mediaLoopFade??1,
+    mediaTrimStart:_trimS(L), mediaTrimEnd:_trimE(L),
     mediaAutoPlay: L?.mediaAutoPlay !== false,
     bgColor:   L?.bgColor   || null,
     chromaKey: L?.chromaKey === true,
@@ -10780,6 +11277,7 @@ async function makeMultiLangSlides(){
         mediaOffX:L?.mediaOffX??50, mediaOffY:L?.mediaOffY??50,
         mediaScale:L?.mediaScale??100, mediaFit:L?.mediaFit||'cover',
         mediaAudioEnabled:L?.mediaAudioEnabled===true, mediaLoop:L?.mediaLoop!==false, mediaLoopMode:L?.mediaLoopMode||'normal', mediaLoopFade:L?.mediaLoopFade??1, mediaAutoPlay:L?.mediaAutoPlay!==false,
+        mediaTrimStart:_trimS(L), mediaTrimEnd:_trimE(L),
         bgColor:L?.bgColor||null, chromaKey:L?.chromaKey===true,
         layoutType:L?.layoutType||'centerLyrics', layoutName,
         textX:krCfg.x, textY:krCfg.y,
@@ -11045,8 +11543,11 @@ function renderExtraTextBoxes(layerId, boxes=[], slide=null, editorScale=1){
       // 미선택 상태면 첫 클릭은 선택만 하고 드래그 시작 안 함
       // preventDefault 없이 stopPropagation만 호출 → mousedown이 정상 발생하여
       // document mousedown 핸들러(한국어 텍스트와 동일 방식)가 선택을 처리
-      if(!el.classList.contains('keyboard-selected')){
+      if(!isKeyboardTextSelected('extra',box.id)||!el.classList.contains('keyboard-selected')){
         event.stopPropagation();
+        selectExtraTextBoxForKeyboard(el);
+        selectExtraTextCoord(box.id);
+        if(typeof updateSlideEditBar==='function') updateSlideEditBar();
         return;
       }
 
@@ -11143,6 +11644,9 @@ function renderExtraTextBoxes(layerId, boxes=[], slide=null, editorScale=1){
         const startW=Number.isFinite(parseFloat(box.width)) ? parseFloat(box.width) : 42;
         const startH=Number.isFinite(parseFloat(box.height)) ? parseFloat(box.height) : 8;
 
+        selectExtraTextBoxForKeyboard(el);
+        selectExtraTextCoord(box.id);
+        if(typeof updateSlideEditBar==='function') updateSlideEditBar();
         el.classList.add('resizing','keyboard-selected');
 
         if(handle.setPointerCapture){
@@ -11209,8 +11713,7 @@ function renderExtraTextBoxes(layerId, boxes=[], slide=null, editorScale=1){
         }
 
         function resizeEnd(upEvent){
-          el.classList.remove('resizing','keyboard-selected');
-          if(typeof clearKeyboardTextSelection==='function') clearKeyboardTextSelection();
+          el.classList.remove('resizing');
 
           if(handle.releasePointerCapture){
             handle.releasePointerCapture(upEvent.pointerId);
@@ -11462,7 +11965,7 @@ function stripLayoutTextBoxText(boxes){
 // 레이아웃에는 배경(이미지/영상/배경색/크로마키)을 저장하지 않는다 — 배경은 슬라이드/그룹 쪽에서 관리
 const _LAYOUT_BG_KEYS=[
   'mediaURL','mediaType','mediaOffX','mediaOffY','mediaScale','mediaFit',
-  'mediaAudioEnabled','mediaLoop','mediaLoopMode','mediaLoopFade','mediaAutoPlay',
+  'mediaAudioEnabled','mediaLoop','mediaLoopMode','mediaLoopFade','mediaAutoPlay','mediaTrimStart','mediaTrimEnd',
   'bgColor','chromaKey'
 ];
 function stripLayoutBackground(layout){
@@ -11530,6 +12033,7 @@ function normalizeLayout(layout={}){
     mediaFit:['cover','contain','fill'].includes(layout.mediaFit)?layout.mediaFit:'cover',
     mediaAudioEnabled:layout.mediaAudioEnabled===true,
     mediaLoop:layout.mediaLoop!==false, mediaLoopMode:layout.mediaLoopMode||'normal', mediaLoopFade:layout.mediaLoopFade??1,
+    mediaTrimStart:_trimS(layout), mediaTrimEnd:_trimE(layout),
     mediaAutoPlay:layout.mediaAutoPlay!==false,
     bgColor:layout.bgColor||null,
     chromaKey:layout.chromaKey===true,
@@ -11575,6 +12079,8 @@ function getLayoutFromModal(){
     mediaLoop:pmLoopEnabled!==false,
     mediaLoopMode:pmLoopMode,
     mediaLoopFade:pmLoopFade,
+    mediaTrimStart:pmTrimStart||0,
+    mediaTrimEnd:pmTrimEnd||0,
     mediaAutoPlay:pmAutoPlay!==false,
     bgColor:pmBgColor||null,
     chromaKey:pmIsChromaKey===true,
@@ -12024,6 +12530,7 @@ function saveSlide(){
       s.mediaFit=modalLayout.mediaFit;
       s.mediaAudioEnabled=modalLayout.mediaAudioEnabled===true;
       s.mediaLoop=modalLayout.mediaLoop!==false; s.mediaLoopMode=modalLayout.mediaLoopMode||'normal'; s.mediaLoopFade=modalLayout.mediaLoopFade??1;
+      s.mediaTrimStart=_trimS(modalLayout); s.mediaTrimEnd=_trimE(modalLayout);
       s.mediaAutoPlay=modalLayout.mediaAutoPlay!==false;
       s.bgColor=pmBgColor||null;
       s.chromaKey=pmIsChromaKey;
@@ -12040,6 +12547,7 @@ function saveSlide(){
         o.mediaOffX=s.mediaOffX; o.mediaOffY=s.mediaOffY; o.mediaScale=s.mediaScale; o.mediaFit=s.mediaFit;
         o.mediaAudioEnabled=s.mediaAudioEnabled;
         o.mediaLoop=s.mediaLoop; o.mediaLoopMode=s.mediaLoopMode; o.mediaLoopFade=s.mediaLoopFade;
+        o.mediaTrimStart=s.mediaTrimStart; o.mediaTrimEnd=s.mediaTrimEnd;
         o.mediaAutoPlay=s.mediaAutoPlay;
         o.bgColor=s.bgColor; o.chromaKey=s.chromaKey;
         o.bgInfo=s.bgInfo?{...s.bgInfo}:null;
@@ -12073,6 +12581,7 @@ function saveSlide(){
   mediaFit:modalLayout.mediaFit,
   mediaAudioEnabled:modalLayout.mediaAudioEnabled===true,
   mediaLoop:modalLayout.mediaLoop!==false, mediaLoopMode:modalLayout.mediaLoopMode||'normal', mediaLoopFade:modalLayout.mediaLoopFade??1,
+  mediaTrimStart:_trimS(modalLayout), mediaTrimEnd:_trimE(modalLayout),
   mediaAutoPlay:modalLayout.mediaAutoPlay!==false,
   bgColor:pmBgColor||null,
   chromaKey:pmIsChromaKey,
@@ -12144,6 +12653,7 @@ function normalizeSlideForFile(sl){
     mediaFit:['cover','contain','fill'].includes(sl.mediaFit)?sl.mediaFit:'cover',
     mediaAudioEnabled:sl.mediaAudioEnabled===true,
     mediaLoop:sl.mediaLoop!==false, mediaLoopMode:sl.mediaLoopMode||'normal', mediaLoopFade:sl.mediaLoopFade??1,
+    mediaTrimStart:_trimS(sl), mediaTrimEnd:_trimE(sl),
     mediaAutoPlay:sl.mediaAutoPlay!==false,
     bgColor:sl.bgColor||null,
     chromaKey:sl.chromaKey===true,
@@ -12576,6 +13086,23 @@ function refreshCoordHud(){
   }
 }
 
+/** 지금 선택 상태(키보드 선택)가 해당 텍스트를 가리키는지 — DOM 클래스가 아니라 실제 상태로 판단 */
+function isKeyboardTextSelected(type,boxId){
+  if(!keyboardSelectedText||keyboardSelectedText.type!==type) return false;
+  return type==='main' || keyboardSelectedText.boxId===boxId;
+}
+
+/** 선택된 텍스트 상자가 현재 슬라이드에 실제로 있을 때만 그 id를 돌려준다 (다른 슬라이드의 옛 선택은 무시) */
+function _kbSelExtraValid(s){
+  if(!keyboardSelectedText||keyboardSelectedText.type!=='extra'||!s) return false;
+  const ok=normalizeTextBoxes(s.textBoxes||[]).some(b=>b.id===keyboardSelectedText.boxId);
+  if(!ok){
+    keyboardSelectedText=null;
+    document.querySelectorAll('.keyboard-selected').forEach(el=>el.classList.remove('keyboard-selected'));
+  }
+  return ok;
+}
+
 function clearKeyboardTextSelection(){
   document.querySelectorAll('.keyboard-selected').forEach(el=>{
     el.classList.remove('keyboard-selected');
@@ -12591,7 +13118,7 @@ function selectMainTextForKeyboard(target){
   });
 
   target.classList.add('keyboard-selected');
-  keyboardSelectedText={type:'main'};
+  keyboardSelectedText={type:'main',slideId:getFlat()[curIdx]?.id};
 }
 
 function selectExtraTextBoxForKeyboard(target){
@@ -12605,7 +13132,7 @@ function selectExtraTextBoxForKeyboard(target){
   });
 
   target.classList.add('keyboard-selected');
-  keyboardSelectedText={type:'extra',boxId};
+  keyboardSelectedText={type:'extra',boxId,slideId:getFlat()[curIdx]?.id};
 }
 
 function restoreKeyboardSelection(){
@@ -12749,7 +13276,7 @@ function setCurrentFontSize(val){
   const parsed=parseInt(val);if(isNaN(parsed))return;
   const sz=Math.max(8,Math.min(120,parsed));
   _captureUndoIfNew();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     const box=normalizeTextBoxes(s.textBoxes||[]).find(b=>b.id===keyboardSelectedText.boxId);
     if(box){box.fontSize=sz;s.textBoxes=s.textBoxes.map(b=>b.id===box.id?{...b,fontSize:sz}:b);}
   }else{
@@ -12761,7 +13288,7 @@ function setCurrentFontSize(val){
 function setCurrentFontFamily(val){
   const f=getFlat();const s=f[curIdx];if(!s)return;
   _captureUndoIfNew();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     const box=normalizeTextBoxes(s.textBoxes||[]).find(b=>b.id===keyboardSelectedText.boxId);
     if(box){s.textBoxes=s.textBoxes.map(b=>b.id===box.id?{...b,fontFamily:val}:b);}
   }else{
@@ -12773,7 +13300,7 @@ function setCurrentFontFamily(val){
 function setCurrentFontColor(val){
   const f=getFlat();const s=f[curIdx];if(!s)return;
   _captureUndoIfNew();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     const box=normalizeTextBoxes(s.textBoxes||[]).find(b=>b.id===keyboardSelectedText.boxId);
     if(box){s.textBoxes=s.textBoxes.map(b=>b.id===box.id?{...b,fontColor:val}:b);}
   }else{
@@ -12793,7 +13320,7 @@ function setCurrentShadowIntensity(val){
   if(isNaN(parsed))return;
   const v=Math.max(0,Math.min(100,parsed));
   _captureUndoIfNew();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     s.textBoxes=normalizeTextBoxes(s.textBoxes||[]).map(b=>
       b.id===keyboardSelectedText.boxId?{...b,textShadowIntensity:v}:b);
   }else{
@@ -12808,7 +13335,7 @@ function setCurrentOutlineWidth(val){
   const parsed=parseInt(val);if(isNaN(parsed))return;
   const v=Math.max(1,Math.min(8,parsed));
   _captureUndoIfNew();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     s.textBoxes=normalizeTextBoxes(s.textBoxes||[]).map(b=>
       b.id===keyboardSelectedText.boxId?{...b,textOutlineWidth:v}:b);
   }else{
@@ -12820,7 +13347,7 @@ function setCurrentOutlineWidth(val){
 function toggleCurrentShadow(){
   const f=getFlat();const s=f[curIdx];if(!s)return;
   _pushUndo();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     s.textBoxes=normalizeTextBoxes(s.textBoxes||[]).map(b=>
       b.id===keyboardSelectedText.boxId?{...b,textShadowEnabled:!(b.textShadowEnabled!==false)}:b);
   }else{
@@ -12832,7 +13359,7 @@ function toggleCurrentShadow(){
 function toggleCurrentOutline(){
   const f=getFlat();const s=f[curIdx];if(!s)return;
   _pushUndo();
-  if(keyboardSelectedText&&keyboardSelectedText.type==='extra'){
+  if(_kbSelExtraValid(s)){
     s.textBoxes=normalizeTextBoxes(s.textBoxes||[]).map(b=>
       b.id===keyboardSelectedText.boxId?{...b,textOutlineEnabled:!(b.textOutlineEnabled===true)}:b);
   }else{
@@ -13034,7 +13561,7 @@ document.addEventListener('mousedown',e=>{
   if(!s) return;
   e.preventDefault();
 
-  if(!target.classList.contains('keyboard-selected')){
+  if(!isKeyboardTextSelected('main')||!target.classList.contains('keyboard-selected')){
     if(typeof clearKeyboardTextSelection==='function') clearKeyboardTextSelection();
     selectMainTextForKeyboard(target);
     selectMainTextCoord();
@@ -13182,6 +13709,11 @@ function addMainResizeHandles(textWrap, sl){
       const resizeStartSnap=_takeUndoSnapshot();
       let resizeMoved=false;
 
+      if(!isKeyboardTextSelected('main')){
+        selectMainTextForKeyboard(textWrap);
+        selectMainTextCoord();
+        if(typeof updateSlideEditBar==='function') updateSlideEditBar();
+      }
       textWrap.classList.add('resizing','keyboard-selected');
       if(h.setPointerCapture) h.setPointerCapture(event.pointerId);
 

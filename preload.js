@@ -270,6 +270,10 @@ contextBridge.exposeInMainWorld("bgLibraryAPI", {
   use: (id) => ipcRenderer.invoke("bg-library:use", id),
   // 라이브러리에서 삭제
   remove: (id) => ipcRenderer.invoke("bg-library:remove", id),
+  // 이름 바꾸기
+  rename: (id, name) => ipcRenderer.invoke("bg-library:rename", id, name),
+  // 영상 재생 구간 기억 (초, end 0 = 끝까지)
+  setTrim: (id, start, end) => ipcRenderer.invoke("bg-library:trim", id, start, end),
 });
 
 // ──────────────────────────────────────────────────────────

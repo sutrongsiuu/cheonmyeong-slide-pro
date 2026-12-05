@@ -24,7 +24,8 @@ npm run build-win  # Windows 설치파일 빌드 (dist/ 폴더에 생성)
 
 ### 새 버전 배포 (자동 업데이트)
 
-1. `package.json`의 `version`을 올립니다. (예: 1.5.1 → 1.6.0)
+1. `package.json`의 `version`을 올리고, `index.html`의 `RELEASE_NOTES` 맨 위에 이번 버전의 바뀐 내용을 추가합니다.
+   (업데이트한 사용자가 프로그램을 처음 열 때 이 내용이 창으로 뜹니다.)
 2. 아래 명령으로 빌드와 동시에 GitHub Releases에 업로드합니다.
    ```powershell
    $env:GH_TOKEN = gh auth token

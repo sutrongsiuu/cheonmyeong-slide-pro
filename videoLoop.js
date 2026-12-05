@@ -25,6 +25,10 @@
  *       반환값: 앞으로 이 영상을 대표할 요소. 보통 ↔ 페이드 반복끼리 바꾸면 설정만 바뀌고 main 그대로다.
  *               다른 방식으로 다시 attach 할 때 쌍둥이 쪽이 재생 중이었으면 그 요소가 남는다.
  *
+ * 구간 자르기: attach 옵션 start·end(초) — 영상의 이 구간만 재생·반복한다 (end 0·없음: 끝까지).
+ *       어느 반복 방식이든 구간 시작에서 출발해 구간 끝에서 반복(또는 정지·역재생)한다.
+ *       VideoLoop.range(video) → { start, end, known, trimmed } : 지금 적용 중인 구간 (end는 영상 길이를 넘지 않는다)
+ *
  * 화면 전환 도우미: VideoLoop.whenFrame(video, ms) / VideoLoop.whenReady([img·video...], ms)
  *       새로 나타날 사진·영상의 첫 화면이 준비될 때까지 기다린다 (페이드를 부드럽게 시작하기 위해).
  *       VideoLoop.whenRolling(video, ms, frames) : 첫 화면을 지나 영상이 실제로 돌기 시작할 때까지 기다린다.
@@ -32,6 +36,45 @@
 (function(){
   const states = new WeakMap()   // main·쌍둥이 → 같은 상태 객체
   const TWIN_AHEAD = 2.5         // 이어달릴 쌍둥이를 끝나기 몇 초 전에 만들어 첫 화면까지 준비해 둘지
+  const trims = new WeakMap()    // main → { start, end } 재생할 구간 (end 0: 끝까지)
+  const MIN_TRIM = 0.2           // 이보다 짧은 구간은 자르지 않은 것으로 본다
+
+  /** attach 옵션의 구간을 정리한다 */
+  function normTrim(o){
+    const start = Math.max(0, parseFloat(o && o.start) || 0)
+    let end = Math.max(0, parseFloat(o && o.end) || 0)
+    if (end && end < start + MIN_TRIM) end = 0
+    return { start, end }
+  }
+
+  /**
+   * 이 요소(main·쌍둥이 어느 쪽이든)가 재생할 구간.
+   * 영상 길이를 알면 끝은 길이를 넘지 않고, 시작이 끝과 너무 가까우면 처음부터.
+   */
+  function rangeOf(vid){
+    const st = vid && states.get(vid)
+    const t = (vid && trims.get(st ? st.main : vid)) || { start: 0, end: 0 }
+    const dur = vid ? vid.duration : NaN
+    const known = !!(dur && isFinite(dur))
+    let start = t.start, end = t.end
+    if (known) {
+      end = end ? Math.min(end, dur) : dur
+      if (start > end - MIN_TRIM) start = 0
+    } else if (!end) end = Infinity
+    return { start, end, known, trimmed: t.start > 0 || t.end > 0 }
+  }
+
+  /** 구간 시작보다 앞에 있으면 시작 위치로 옮긴다 (처음 열 때·다른 코드가 처음으로 돌렸을 때) */
+  function keepStart(v, r){
+    if (!r.trimmed || v.readyState < 1 || v.seeking) return false
+    if (v.currentTime < r.start - 0.05) { v.currentTime = r.start; return true }
+    return false
+  }
+
+  /** 재생 중에 구간 끝(영상 끝이 아닌)에 닿았는지 */
+  function pastEnd(v, r){
+    return r.trimmed && r.known && !v.paused && !v.seeking && r.end < v.duration - 0.02 && v.currentTime >= r.end - 0.02
+  }
 
   /** 영상을 완전히 내려 디코더를 바로 돌려준다 */
   function unload(v){
@@ -57,6 +100,8 @@
     if (st.twin) states.delete(st.twin)
     unload(other)
     if (keep !== st.main) {
+      const t = trims.get(st.main)
+      if (t) trims.set(keep, t)
       keep.removeAttribute('data-loop-twin')
       keep.style.pointerEvents = st.mainPointer || ''
     }
@@ -71,10 +116,13 @@
     const native = !loop || (mode === 'normal' && opts.seamless === false)
     const fade = Math.max(0.2, Math.min(5, parseFloat(opts.fade) || 1))
     const isFollower = typeof opts.isFollower === 'function' ? opts.isFollower : () => false
+    const trim = normTrim(opts)
+    const trimmed = trim.start > 0 || trim.end > 0
     // 이어달리기끼리(보통 ↔ 페이드 반복) 바뀌면 처음 위치에서 기다리던 쪽을 버리지 않고 설정만 바꾼다.
     // 버리고 새로 만들면 다음 반복 경계까지 준비가 끝나지 않아 멈칫한다 (예: 같은 영상을 배경 컨트롤 칸으로 송출)
     const old = states.get(vid)
-    if (old && !native && mode !== 'pingpong' && old.mode !== 'pingpong') {
+    if (old && !native && mode !== 'pingpong' && (old.mode === 'normal' || old.mode === 'crossfade')) {
+      if (trimmed) trims.set(old.main, trim); else trims.delete(old.main)
       old.mode = mode
       old.fade = fade
       old.isFollower = isFollower
@@ -83,13 +131,55 @@
       return old.main
     }
     vid = detach(vid)
-    if (native) { vid.loop = loop; return vid }
+    if (trimmed) trims.set(vid, trim); else trims.delete(vid)
+    // 구간 시작이 있으면 첫 화면이 나오기 전에(정보만 읽힌 때) 바로 그 위치로 옮긴다 — 처음 장면이 잠깐 비치지 않게
+    if (trim.start > 0) {
+      if (vid.readyState >= 1) keepStart(vid, rangeOf(vid))
+      else vid.addEventListener('loadedmetadata', () => { if (trims.get(vid) === trim) keepStart(vid, rangeOf(vid)) }, { once: true })
+    }
+    if (native && !trimmed) { vid.loop = loop; return vid }
     vid.loop = false
+    if (native) {
+      // 구간을 자른 영상은 브라우저 기본 반복(처음~끝)을 쓸 수 없으므로 구간 끝에서 직접 시작 위치로 돌린다
+      const st = { mode: 'guard', loop, main: vid, dead: false, cleanup: null }
+      states.set(vid, st)
+      setupGuard(vid, st)
+      return vid
+    }
     const st = { mode, main: vid, fade, isFollower, dead: false, cleanup: null }
     states.set(vid, st)
     if (mode === 'pingpong') setupPingPong(vid, st)
     else setupRelay(vid, st)
     return vid
+  }
+
+  // ── 구간만 재생 (반복 안 함 · 편집 미리보기의 보통 반복) ──
+  // 구간 끝에 닿으면 반복이면 시작 위치로 옮기고(탐색), 아니면 멈춘다
+  function setupGuard(vid, st){
+    st.a = vid
+    let gone = 0
+    const onEnded = () => {
+      if (st.dead || !st.loop) return
+      vid.currentTime = rangeOf(vid).start
+      vid.play().catch(() => {})
+    }
+    vid.addEventListener('ended', onEnded)
+    st.cleanup = () => vid.removeEventListener('ended', onEnded)
+    const tick = () => {
+      if (st.dead) return
+      // 화면에서 빠진 채 오래 지나면 감시를 그만둔다 (요소를 옮기는 동안 잠깐 빠지는 것은 괜찮다)
+      if (!vid.isConnected) { if (++gone > 300) { detach(vid); return } }
+      else {
+        gone = 0
+        const r = rangeOf(vid)
+        if (!keepStart(vid, r) && pastEnd(vid, r)) {
+          if (st.loop) vid.currentTime = r.start
+          else vid.pause()
+        }
+      }
+      requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
   }
 
   // ── 역재생 왕복 ──
@@ -101,8 +191,9 @@
 
     const startReverse = () => {
       if (st.dead || reversing || st.isFollower()) return
-      const dur = vid.duration
-      if (!dur || !isFinite(dur)) return
+      const r = rangeOf(vid)
+      const dur = r.end, from = r.start
+      if (!r.known) return
       reversing = true
       let seeking = false
       const t0 = performance.now()
@@ -123,9 +214,9 @@
         if (!reversing) return
         if (st.dead || !vid.isConnected || st.isFollower()) { stopReverse(); if (!vid.isConnected) detach(vid); return }
         const target = dur - (performance.now() - t0) / 1000
-        if (target <= 0.04) {
+        if (target <= from + 0.04) {
           stopReverse()
-          vid.currentTime = 0
+          vid.currentTime = from
           vid.play().catch(() => {})
           return
         }
@@ -138,6 +229,21 @@
 
     vid.addEventListener('ended', startReverse)
     st.cleanup = () => { vid.removeEventListener('ended', startReverse); stopReverse() }
+
+    // 구간을 잘랐으면 구간 시작에서 출발하고, 구간 끝에서 거꾸로 돈다
+    if (!rangeOf(vid).trimmed) return
+    let gone = 0
+    const watch = () => {
+      if (st.dead) return
+      if (!vid.isConnected) { if (++gone > 300) { detach(vid); return } }
+      else {
+        gone = 0
+        const r = rangeOf(vid)
+        if (!reversing && !keepStart(vid, r) && pastEnd(vid, r)) startReverse()
+      }
+      requestAnimationFrame(watch)
+    }
+    requestAnimationFrame(watch)
   }
 
   /** 첫 화면이 실제로 그려지면 cb (프레임 알림이 없으면 playing 이벤트, 그래도 없으면 ms 뒤) */
@@ -202,6 +308,11 @@
       st.twin = twin
       copyStyle(st.a, twin, '0')
       twin.src = src
+      // 구간을 잘랐으면 구간 시작에서 기다린다
+      twin.addEventListener('loadedmetadata', () => {
+        const s0 = rangeOf(twin).start
+        if (s0 > 0 && twin.paused && twin.currentTime < s0 - 0.05) twin.currentTime = s0
+      }, { once: true })
       st.a.parentNode.insertBefore(twin, st.a.nextSibling)
       listen(twin)
       states.set(twin, st)
@@ -215,7 +326,8 @@
       st.prerollTimer = setTimeout(() => {
         const s = st.b
         if (st.dead || st.phase !== 'idle' || !s || !s.paused) return
-        if (s.currentTime > 0.01) s.currentTime = 0
+        const s0 = rangeOf(s).start
+        if (Math.abs(s.currentTime - s0) > 0.01) s.currentTime = s0
       }, 400)
     }
 
@@ -253,7 +365,8 @@
       st.phase = 'starting'
       copyStyle(a, b, '0')
       place(b, a)
-      if (b.currentTime > 0.05) b.currentTime = 0
+      const s0 = rangeOf(b).start
+      if (Math.abs(b.currentTime - s0) > 0.05) b.currentTime = s0
       b.muted = true
       b.playbackRate = 1
       const t0 = performance.now()
@@ -291,7 +404,7 @@
         copyStyle(a, b, String(p))
         place(b, a)
         // 처음 위치에 준비된 쪽을 조금만 앞으로 옮기므로 가볍다
-        const t = Math.max(0, (+info.twinT || 0) + (lag || 0))
+        const t = Math.max(rangeOf(b).start, (+info.twinT || 0) + (lag || 0))
         if (Math.abs(b.currentTime - t) > 0.08) b.currentTime = t
         b.muted = true
         b.playbackRate = 1
@@ -317,9 +430,9 @@
       // 송출 쪽 신호를 놓쳤어도 끝에 닿으면 넘겨받는다
       if (st.mirroring) { st.mirroring = false; complete(); return }
       if (st.phase !== 'idle') return
-      if (st.native) { st.a.currentTime = 0; st.a.play().catch(() => {}); return }
+      if (st.native) { st.a.currentTime = rangeOf(st.a).start; st.a.play().catch(() => {}); return }
       // 미리 시작하지 못했으면 지금이라도 넘겨주고, 기다리는 쪽이 없으면 기본 방식으로 처음부터
-      if (!beginRelay()) { st.a.currentTime = 0; st.a.play().catch(() => {}) }
+      if (!beginRelay()) { st.a.currentTime = rangeOf(st.a).start; st.a.play().catch(() => {}) }
     }
     const listen = el => {
       el.addEventListener('pause', onPause)
@@ -342,12 +455,16 @@
       if (!st.main.isConnected && !(st.twin && st.twin.isConnected)) {
         if (++st.gone >= 2) { unload(detach(st.main)); return }
       } else st.gone = 0
-      const a = st.a, dur = a.duration
-      const known = dur && isFinite(dur)
-      if (known && !st.native && dur < st.minDur() && st.a === st.main) {
+      // 구간을 잘랐으면 영상 끝 대신 구간 끝, 처음 대신 구간 시작을 기준으로 이어달린다
+      const a = st.a, r = rangeOf(a), dur = r.end
+      const known = r.known
+      if (st.phase === 'idle' && !st.mirroring) keepStart(a, r)
+      if (known && !st.native && dur - r.start < st.minDur() && st.a === st.main) {
         st.native = true
-        a.loop = true
+        a.loop = !r.trimmed
       }
+      // 너무 짧아 이어달리지 않는 구간: 구간 끝에서 직접 시작 위치로
+      if (st.native && pastEnd(a, r)) a.currentTime = r.start
       // 재생 속도 0은 화면에서 사라진 채 세워 둔 영상 (송출 화면 _parkOrPause) — 반복 준비를 하지 않는다
       if (!st.native && st.phase === 'idle' && !st.mirroring && !a.paused && a.playbackRate > 0) {
         if (!st.twin && known && performance.now() >= st.twinAt && a.currentTime >= dur - st.lead() - TWIN_AHEAD) ensureTwin()
@@ -364,7 +481,7 @@
   /** 이 영상을 이루는 요소들 (main과 쌍둥이) */
   function elements(vid){ const st = vid && states.get(vid); return st ? [st.main, st.twin].filter(Boolean) : (vid ? [vid] : []) }
   /** 반복 재생하는 영상인지 (기본 반복이든 이어달리기든) */
-  function looping(vid){ if (!vid) return false; if (vid.loop) return true; const st = states.get(vid); return !!(st && st.mode !== 'pingpong') }
+  function looping(vid){ if (!vid) return false; if (vid.loop) return true; const st = states.get(vid); return !!(st && (st.mode === 'guard' ? st.loop : st.mode !== 'pingpong')) }
   /** 역재생 왕복에서 지금 거꾸로 재생 중인지 */
   function reversing(vid){ const st = states.get(vid); return !!(st && st.isReversing && st.isReversing()) }
   /** 반복 전환(이어달리기) 중인지 */
@@ -463,5 +580,8 @@
     return Promise.race([Promise.all(tasks), new Promise(r => setTimeout(r, ms))])
   }
 
-  window.VideoLoop = { attach, detach, unload, active, elements, looping, reversing, busy, fadeInfo, mirror, mirroring, whenFrame, whenRolling, whenReady }
+  /** 지금 적용 중인 재생 구간 { start, end, known, trimmed } */
+  function range(vid){ return rangeOf(active(vid)) }
+
+  window.VideoLoop = { attach, detach, unload, active, elements, looping, reversing, busy, fadeInfo, mirror, mirroring, range, whenFrame, whenRolling, whenReady }
 })()

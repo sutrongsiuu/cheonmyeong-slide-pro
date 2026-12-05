@@ -367,8 +367,11 @@ let _standbyWant = []           // [{ key, url }] 준비해 둘 영상 (앞일�
 let _standbyTimer = null
 let _standbyBusyUntil = 0       // 막 만든 대기 영상이 첫 화면을 준비하는 동안은 다음 일을 미룬다
 
-/** 숨김 대기 <video>를 만든다. 첫 화면이 준비되면 재생 속도 0으로 재생해 디코더가 내려가지 않게 둔다 */
-function _makeStandbyVideo(url, onReady){
+/**
+ * 숨김 대기 <video>를 만든다. 첫 화면이 준비되면 재생 속도 0으로 재생해 디코더가 내려가지 않게 둔다
+ * start: 구간을 자른 영상이면 그 시작 위치에서 준비한다 (꺼내 쓸 때 다시 탐색하지 않도록)
+ */
+function _makeStandbyVideo(url, onReady, start){
   const v = document.createElement('video')
   v.muted = true
   v.playsInline = true
@@ -386,7 +389,12 @@ function _makeStandbyVideo(url, onReady){
     onReady()
   }
   const timer = setTimeout(ready, 3000)
-  v.addEventListener('loadeddata', ready, { once: true })
+  if (start > 0) {
+    v.addEventListener('loadedmetadata', () => {
+      if (start < (v.duration || 0) - 0.2) { v.addEventListener('seeked', ready, { once: true }); v.currentTime = start }
+      else v.addEventListener('loadeddata', ready, { once: true })
+    }, { once: true })
+  } else v.addEventListener('loadeddata', ready, { once: true })
   v.addEventListener('error', ready, { once: true })
   v.src = url
   document.body.appendChild(v)
@@ -416,7 +424,7 @@ function _takeStandby(key){
   return v
 }
 
-/** 조작창이 보낸 '곧 나올 영상' 목록을 받는다. [{ key, url(처음 한 번만 올 수 있음) }] */
+/** 조작창이 보낸 '곧 나올 영상' 목록을 받는다. [{ key, url(처음 한 번만 올 수 있음), start(구간 시작) }] */
 function _setUpcoming(list){
   if (!Array.isArray(list)) return
   const want = []
@@ -424,7 +432,7 @@ function _setUpcoming(list){
     if (!it || !it.key) return
     if (it.url) _mediaCache[it.key] = it.url
     const url = _mediaCache[it.key]
-    if (url && want.length < STANDBY_MAX && !want.some(w => w.key === it.key)) want.push({ key: it.key, url })
+    if (url && want.length < STANDBY_MAX && !want.some(w => w.key === it.key)) want.push({ key: it.key, url, start: Math.max(0, +it.start || 0) })
   })
   _standbyWant = want
   _scheduleStandby()
@@ -475,10 +483,12 @@ function _standbyBusy(){
   const v = _getOutVid()
   if (v && !v.paused && window.VideoLoop && VideoLoop.looping(v)) {
     if (VideoLoop.busy(v)) return true
-    const dur = v.duration
-    if (dur && isFinite(dur)) {
-      const left = dur - v.currentTime
-      if (left < Math.min(3.2, dur * 0.4) || v.currentTime < 0.8) return true
+    // 구간을 자른 영상은 구간 끝·시작이 반복 경계
+    const r = VideoLoop.range ? VideoLoop.range(v) : { start: 0, end: v.duration, known: !!(v.duration && isFinite(v.duration)) }
+    if (r.known) {
+      const dur = r.end - r.start
+      const left = r.end - v.currentTime
+      if (left < Math.min(3.2, dur * 0.4) || v.currentTime < r.start + 0.8) return true
     }
   }
   return false
@@ -516,7 +526,7 @@ function _tickStandby(){
   for (const w of _standbyWant) {
     if (_standby.has(w.key) || _isParked(w.key)) continue
     _standbyBusyUntil = performance.now() + 3000
-    _standby.set(w.key, _makeStandbyVideo(w.url, () => { _standbyBusyUntil = 0; _scheduleStandby(200) }))
+    _standby.set(w.key, _makeStandbyVideo(w.url, () => { _standbyBusyUntil = 0; _scheduleStandby(200) }, w.start))
     return
   }
 }
@@ -739,7 +749,7 @@ function _mediaURLOf(d){
  */
 function _mediaKeyOf(d){
   const mFit = ['cover','contain','fill'].includes(d.mFit) ? d.mFit : 'cover'
-  return `${d.mId || _mediaURLOf(d)}|${d.mOffX ?? 50}|${d.mOffY ?? 50}|${d.mScale ?? 100}|${mFit}|${!!d.mAudioEnabled}|${d.mLoop!==false}|${d.mAutoPlay!==false}|${d.mLoopMode || 'normal'}|${d.mLoopFade ?? 1}`
+  return `${d.mId || _mediaURLOf(d)}|${d.mOffX ?? 50}|${d.mOffY ?? 50}|${d.mScale ?? 100}|${mFit}|${!!d.mAudioEnabled}|${d.mLoop!==false}|${d.mAutoPlay!==false}|${d.mLoopMode || 'normal'}|${d.mLoopFade ?? 1}|${+d.mTrimStart || 0}|${+d.mTrimEnd || 0}`
 }
 
 /**
@@ -1016,7 +1026,7 @@ function fillL (L, d, opts) {
         vid.style.cssText = bgCss
         ml.appendChild(vid)
         // 반복 방식(처음부터 / 역재생 왕복 / 페이드 반복) 적용
-        if (window.VideoLoop) VideoLoop.attach(vid, { loop: d.mLoop !== false, mode: d.mLoopMode, fade: d.mLoopFade })
+        if (window.VideoLoop) VideoLoop.attach(vid, { loop: d.mLoop !== false, mode: d.mLoopMode, fade: d.mLoopFade, start: d.mTrimStart, end: d.mTrimEnd })
         if(autoPlay){
           // 자동 재생: 먼저 음소거로 play() 성공 확보 → 재생 후 소리 설정 적용
           // (Chromium 자동재생 정책은 음소거 재생을 항상 허용)

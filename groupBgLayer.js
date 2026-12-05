@@ -16,7 +16,7 @@
  * z-index: 평소 0 (두 슬라이드 레이어 아래). 사라지는 동안만 1로 올려, 같은 z-index 1인
  *          '다음 슬라이드 레이어' 위에서 함께 페이드아웃되게 한다. (컨테이너는 LB 뒤에 위치해야 함)
  *
- * spec = { key, url, fit, audio, loop, loopMode, loopFade, autoPlay }
+ * spec = { key, url, fit, audio, loop, loopMode, loopFade, autoPlay, trimStart, trimEnd(재생 구간, 초 · 0: 끝까지) }
  * opts = { takeVideo(spec) → 미리 디코딩해 둔 <video>, isFollower(video), onAwaitPlay(video, spec),
  *          seamless: false 면 보통 반복은 브라우저 기본 반복 (편집 미리보기: 디코더를 아낀다),
  *          park(video, key) → 숨길 때 세워 둘지,
@@ -43,7 +43,7 @@
     container.style.opacity = '0'
     container.style.zIndex = '0'
 
-    const sigOf = spec => [spec.loop !== false, spec.loopMode || 'normal', spec.loopFade ?? 1].join('|')
+    const sigOf = spec => [spec.loop !== false, spec.loopMode || 'normal', spec.loopFade ?? 1, +spec.trimStart || 0, +spec.trimEnd || 0].join('|')
 
     function startPlay(v, spec){
       // Chromium 자동재생 정책: 음소거로 먼저 재생한 뒤 소리 설정을 반영
@@ -56,6 +56,7 @@
     function attachLoop(v, spec){
       if (window.VideoLoop) {
         return VideoLoop.attach(v, { loop: spec.loop !== false, mode: spec.loopMode, fade: spec.loopFade,
+          start: spec.trimStart, end: spec.trimEnd,
           seamless: opts.seamless, isFollower: opts.isFollower ? () => opts.isFollower(act(v)) : undefined })
       }
       v.loop = spec.loop !== false

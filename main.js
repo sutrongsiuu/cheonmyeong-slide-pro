@@ -1719,12 +1719,13 @@ ipcMain.on("progress-bar", (event, data) => {
  *   'prev'       - 이전 슬라이드
  *   'toggleAuto' - 자동재생 토글
  *   'stopAuto'   - 자동재생 중지
+ *   'stopBroadcast' - 송출 정지 (송출 화면에서 Esc)
  *   {type:'key'} - 그 외 키 (사용자 정의 단축키 처리)
  */
 ipcMain.on("output-control", (event, action) => {
   if (!mainWin || mainWin.isDestroyed()) return;
 
-  if (action === "next" || action === "prev" || action === "toggleAuto" || action === "stopAuto") {
+  if (action === "next" || action === "prev" || action === "toggleAuto" || action === "stopAuto" || action === "stopBroadcast") {
     mainWin.webContents.send("output-control", action);
     return;
   }
@@ -4894,6 +4895,7 @@ function writeBgLibrary(list) {
 
 function bgLibraryItemOut(it) {
   return { id: it.id, name: it.name, type: it.type, thumb: it.thumb || null, addedAt: it.addedAt,
+    trimStart: it.trimStart || 0, trimEnd: it.trimEnd || 0,
     url: absPathToFileUrl(path.join(BG_LIBRARY_DIR, it.file)) };
 }
 
@@ -4971,6 +4973,43 @@ ipcMain.handle("bg-library:use", async (event, rawId) => {
     return { ok: true, url: absPathToFileUrl(dest) };
   } catch (e) {
     console.error("배경 라이브러리 불러오기 실패:", e);
+    return { ok: false, message: e.message };
+  }
+});
+
+ipcMain.handle("bg-library:rename", async (event, rawId, rawName) => {
+  try {
+    const id = _bgLibId(rawId);
+    const name = String(rawName || "").trim().slice(0, 200);
+    if (!id || !name) return { ok: false };
+    const list = readBgLibrary();
+    const it = list.find(x => x.id === id);
+    if (!it) return { ok: false, message: "라이브러리에서 배경을 찾을 수 없습니다." };
+    it.name = name;
+    writeBgLibrary(list);
+    return { ok: true, item: bgLibraryItemOut(it) };
+  } catch (e) {
+    return { ok: false, message: e.message };
+  }
+});
+
+// 영상의 재생 구간(초)을 기억해 둔다. 다음에 이 영상을 배경으로 고르거나 배경 컨트롤 칸에서 쓸 때 이 구간만 재생한다
+ipcMain.handle("bg-library:trim", async (event, rawId, rawStart, rawEnd) => {
+  try {
+    const id = _bgLibId(rawId);
+    if (!id) return { ok: false };
+    const num = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.round(n * 10) / 10 : 0; };
+    const start = num(rawStart);
+    let end = num(rawEnd);
+    if (end && end <= start) end = 0;
+    const list = readBgLibrary();
+    const it = list.find(x => x.id === id);
+    if (!it || it.type !== "video") return { ok: false, message: "라이브러리에서 영상을 찾을 수 없습니다." };
+    if (start) it.trimStart = start; else delete it.trimStart;
+    if (end) it.trimEnd = end; else delete it.trimEnd;
+    writeBgLibrary(list);
+    return { ok: true, item: bgLibraryItemOut(it) };
+  } catch (e) {
     return { ok: false, message: e.message };
   }
 });
